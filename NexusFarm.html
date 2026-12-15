@@ -1,0 +1,2826 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>NEXUS FARM · Console locale</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --line: #262b34;
+      --muted: #9ba5b6;
+      --mint: #67f2c5;
+      --bg: #101319;
+    }
+    body {
+      margin: 0;
+      color: #f1f5fa;
+      font:
+        14px 'Segoe UI',
+        system-ui,
+        sans-serif;
+    }
+    header,
+    footer,
+    .row,
+    button,
+    .pill,
+    section,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    footer {
+      padding: 0 3vw;
+      background: #0d1015;
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .logo span {
+      color: var(--mint);
+      font-weight: 400;
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    header > svg {
+      width: 35px;
+      height: 35px;
+      color: var(--mint);
+    }
+    .push {
+      margin-left: auto;
+    }
+    .pill,
+    small,
+    label,
+    footer,
+    p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .pill {
+      gap: 8px;
+      font-size: 12px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 100%;
+      background: #687283;
+      display: inline-block;
+    }
+    .on {
+      background: var(--mint);
+      box-shadow: 0 0 11px #67f2c566;
+    }
+    .wait {
+      background: #ffbf76;
+    }
+    button,
+    input,
+    select {
+      background: #191e26;
+      border: 1px solid #303641;
+      border-radius: 10px;
+      color: inherit;
+      padding: 0 14px;
+      min-height: 40px;
+      font: inherit;
+      outline-offset: 3px;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 550;
+      transition:
+        background-color 0.18s,
+        border-color 0.18s;
+    }
+    button:hover:not(:disabled) {
+      background: #28303b;
+      border-color: #516072;
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    .primary {
+      background: var(--mint);
+      color: #08241b;
+      border: 0;
+    }
+    .primary:hover:not(:disabled) {
+      background: #a1ffdc;
+    }
+    button.icon {
+      padding: 0;
+      width: 40px;
+      flex-shrink: 0;
+    }
+    main {
+      width: 94%;
+      margin: 36px auto;
+      max-width: 1850px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 34px);
+      letter-spacing: -1.4px;
+      font-weight: 630;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.4px;
+    }
+    p {
+      line-height: 1.65;
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+    .kicker {
+      font: 11px monospace;
+      letter-spacing: 1.5px;
+      color: var(--mint);
+      margin-bottom: 10px;
+    }
+    section {
+      margin: 26px 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    section > div {
+      background: linear-gradient(125deg, #151920, #101319);
+      padding: 19px 22px;
+      height: 100%;
+    }
+    section b {
+      display: block;
+      font:
+        550 25px 'Segoe UI',
+        system-ui;
+      margin-top: 8px;
+      letter-spacing: -1px;
+    }
+    section svg {
+      color: #92a0b7;
+    }
+    .mint {
+      color: var(--mint);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 325px;
+      gap: 24px;
+      align-items: start;
+    }
+    nav {
+      flex-wrap: wrap;
+    }
+    nav input {
+      flex: 1;
+    }
+    nav select {
+      max-width: 100%;
+    }
+    aside,
+    article,
+    .empty,
+    dialog {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 20px;
+      min-width: 0;
+    }
+    aside {
+      position: sticky;
+      top: 15px;
+    }
+    aside h2 {
+      overflow-wrap: anywhere;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, var(--size, 180px)), 1fr)
+      );
+      gap: 14px;
+    }
+    article {
+      cursor: pointer;
+      transition:
+        border-color 0.2s,
+        background-color 0.2s;
+      contain: layout paint style;
+    }
+    article:hover {
+      border-color: #526073;
+    }
+    article.selected {
+      box-shadow: 0 0 22px #55ffbd0a;
+    }
+    article strong {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    article .row {
+      gap: 8px;
+    }
+    article small {
+      font-size: 11px;
+    }
+    .phone {
+      height: clamp(205px, 29vh, 330px);
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin: 15px 0;
+      background: #07090d;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .phone img {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      object-fit: contain;
+    }
+    .phone svg,
+    .empty > svg {
+      width: 38px;
+      height: 38px;
+      color: #596577;
+      stroke-width: 1.2;
+    }
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 65px 22px;
+      background:
+        radial-gradient(ellipse at 50% 0%, #152a2a, transparent 65%),
+        linear-gradient(90deg, #ffffff03 1px, transparent 1px),
+        linear-gradient(#ffffff03 1px, transparent 1px), #0d1016;
+      background-size:
+        auto,
+        32px 32px,
+        32px 32px,
+        auto;
+    }
+    .empty > svg {
+      color: var(--mint);
+      margin-bottom: 18px;
+      width: 50px;
+      height: 50px;
+    }
+    .empty p {
+      max-width: 490px;
+      margin: 12px auto 22px;
+    }
+    .empty button {
+      margin: auto;
+    }
+    .wide {
+      width: 100%;
+      margin-top: 10px;
+    }
+    .split > * {
+      flex: 1;
+    }
+    .split {
+      gap: 8px;
+      margin: 12px 0;
+    }
+    dialog {
+      width: min(440px, 94vw);
+      margin: auto;
+      box-shadow: 0 30px 100px #000b;
+      padding: 24px;
+    }
+    dialog::backdrop {
+      background: #03060ae6;
+    }
+    label {
+      display: block;
+      margin: 16px 0;
+    }
+    label input,
+    label select {
+      display: block;
+      width: 100%;
+      margin-top: 7px;
+      color: white;
+    }
+    ol {
+      padding-left: 20px;
+      line-height: 1.65;
+    }
+    li {
+      margin: 10px 0;
+      color: #c1cbd9;
+    }
+    a {
+      color: var(--mint);
+    }
+    #notice {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #212935;
+      border: 1px solid #576173;
+      border-radius: 12px;
+      padding: 14px 22px;
+      max-width: 90%;
+      width: max-content;
+      overflow-wrap: anywhere;
+      z-index: 5;
+    }
+    footer {
+      padding: 17px 3vw;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+    #view {
+      width: fit-content;
+      max-width: 96vw;
+      padding: 14px;
+    }
+    #live {
+      display: block;
+      max-height: 68vh;
+      max-width: 85vw;
+      margin: 10px auto;
+      touch-action: none;
+      user-select: none;
+      cursor: crosshair;
+    }
+    #view .row {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 940px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        position: static;
+      }
+      section {
+        grid-template-columns: 1fr 1fr;
+      }
+      .desktop {
+        display: none;
+      }
+      #grid {
+        --size: 150px;
+      }
+    }
+    @media (max-width: 600px) {
+      main {
+        margin: 22px auto;
+      }
+      header {
+        gap: 6px;
+      }
+      .logo {
+        font-size: 14px;
+      }
+      section > div {
+        padding: 14px;
+      }
+      section b {
+        font-size: 21px;
+      }
+      section .row {
+        gap: 6px;
+      }
+      nav {
+        gap: 7px;
+      }
+      nav input {
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .title {
+        flex-wrap: wrap;
+      }
+      .title .push {
+        margin-left: 0;
+      }
+      #grid {
+        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .phone {
+        height: 210px;
+      }
+      footer {
+        flex-wrap: wrap;
+      }
+      .pill {
+        font-size: 11px;
+      }
+    }
+
+    .title {
+      flex-wrap: wrap;
+    }
+    .tick {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 9px 0;
+    }
+    .tick input {
+      margin: 0;
+      min-height: 0;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--mint);
+    }
+    .devices {
+      max-height: 28vh;
+      overflow: auto;
+      margin: 15px 0;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    #output {
+      white-space: pre-line;
+    }
+    textarea {
+      width: 100%;
+      margin-top: 7px;
+      resize: vertical;
+      color: white;
+      background: #191e26;
+      border: 1px solid #303641;
+      border-radius: 10px;
+      padding: 10px;
+      font: inherit;
+    }
+    #modal {
+      max-height: 92vh;
+      overflow: auto;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 0%, #10201f80, transparent 45%), #090b0f;
+      min-height: 100vh;
+    }
+    header {
+      height: 66px;
+    }
+    footer {
+      height: auto;
+    }
+    section > div {
+      position: relative;
+      overflow: hidden;
+    }
+    section .spark {
+      position: absolute;
+      right: 6%;
+      top: 30%;
+      height: 34%;
+      width: 32%;
+      stroke: var(--mint);
+      stroke-width: 1.6;
+      overflow: visible;
+    }
+    .spark circle {
+      fill: var(--mint);
+    }
+    #usage {
+      height: 3px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: var(--mint);
+      transition: transform 0.4s;
+    }
+    #usage.low {
+      background: #ffc980;
+    }
+    #banner {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #251f15;
+      border: 1px solid #554731;
+      border-radius: 13px;
+      margin: -10px 0 20px;
+    }
+    #reasons {
+      white-space: pre-line;
+      color: #ffe1a3;
+      line-height: 1.6;
+      flex: 1;
+      min-width: 170px;
+      font-size: 13px;
+    }
+    #report {
+      background: #090c10;
+      color: #c5d8e9;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.65;
+      padding: 14px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+    .serial {
+      color: var(--muted);
+      font: 12px monospace;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 7px 0 0 15px;
+    }
+    .standby {
+      text-align: center;
+      max-width: 95%;
+    }
+    .standby p {
+      font-size: 12px;
+    }
+    article {
+      background: linear-gradient(145deg, #161a22, #101318);
+      padding: 16px;
+      box-shadow: 0 12px 28px #0001;
+    }
+    article.selected {
+      border-color: #5bd9b3;
+      background: linear-gradient(140deg, #16332f, #101718 72%);
+    }
+    #grid .phone {
+      height: clamp(244px, 36vh, 440px);
+      background: radial-gradient(ellipse at 50% 40%, #141c25, #07090c);
+      border: 1px solid #252b34;
+    }
+    #grid.few .phone {
+      height: clamp(290px, 44vh, 570px);
+    }
+    #grid[data-size='small'] .phone {
+      height: 236px;
+    }
+    #grid[data-size='large'] .phone {
+      height: clamp(380px, 52vh, 670px);
+    }
+    article .phone img {
+      cursor: zoom-in;
+    }
+    #panel .danger {
+      color: #ffaaa9;
+    }
+    #panel .split button {
+      padding: 0 6px;
+      font-size: 13px;
+    }
+    #disk,
+    #record {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #record {
+      margin-bottom: 0;
+    }
+    #events p {
+      font-size: 12px;
+      border-left: 2px solid #26443c;
+      padding-left: 9px;
+    }
+    #grid .empty {
+      min-height: 325px;
+    }
+    #pause[aria-pressed='true'] {
+      color: #ffce86;
+    }
+    @media (min-width: 941px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr) 332px;
+      }
+    }
+    @media (max-width: 1200px) {
+      section .spark {
+        display: none;
+      }
+    }
+    @media (max-width: 660px) {
+      nav input {
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      #grid,
+      #grid.few {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #grid article {
+        padding: 10px;
+      }
+      #grid article .phone,
+      #grid.few article .phone {
+        height: 240px;
+      }
+      #grid article .row {
+        gap: 4px;
+      }
+      #grid article .icon {
+        width: 32px;
+        min-height: 32px;
+      }
+      #grid article strong {
+        font-size: 12px;
+      }
+      nav button {
+        font-size: 12px;
+        padding: 0 8px;
+      }
+      section b {
+        font-size: 18px;
+      }
+      .title button {
+        flex: 1;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .title > div {
+        width: 100%;
+      }
+      header .logo {
+        letter-spacing: 1px;
+      }
+    }
+    #panel h2 {
+      min-width: 0;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    #panel .push {
+      font-size: 12px;
+      min-height: 32px;
+      padding: 0 10px;
+    }
+    #panel .row:first-child {
+      flex-wrap: wrap;
+    }
+    #specs strong {
+      text-align: right;
+      color: var(--mint);
+      max-width: 60%;
+    }
+    #grid.few .empty {
+      grid-column: 1/-1;
+    }
+    @media (min-width: 941px) {
+      #grid.few:has(.empty) {
+        grid-template-columns: 1fr;
+      }
+      #grid.few {
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, var(--size)), 1fr)
+        );
+      }
+      #grid.few:has(article:only-child) {
+        grid-template-columns: minmax(0, 540px);
+      }
+    }
+    :focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+    }
+    .layout > div {
+      min-width: 0;
+    }
+    nav {
+      margin-bottom: 13px;
+      gap: 8px;
+    }
+    nav input {
+      min-width: min(165px, 100%);
+      max-width: 100%;
+    }
+    .switcher {
+      display: flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #0d1016;
+    }
+    .switcher button {
+      color: var(--muted);
+      background: none;
+      min-height: 32px;
+      border: 0;
+      font-size: 13px;
+      padding: 0 12px;
+      border-radius: 8px;
+    }
+    .switcher button[aria-pressed='true'] {
+      color: var(--mint);
+      background: #19362f;
+    }
+    #summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 13px;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    #progress {
+      color: var(--mint);
+    }
+    article[aria-busy='true'] {
+      border-color: #e4b26e;
+    }
+    .stamp {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+      text-align: center;
+      width: fit-content;
+      max-width: 95%;
+      background: #090c11dc;
+      border-radius: 6px;
+      color: #dcf7ee;
+      line-height: 1.55;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+    .stamp:empty {
+      display: none;
+    }
+    .phone small:not(.stamp) {
+      text-align: center;
+      max-width: 90%;
+    }
+    #grid.list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    #grid.list article {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(
+          160px,
+          0.9fr
+        );
+      border-radius: 12px;
+      gap: 8px 18px;
+      align-items: center;
+      padding: 11px 16px;
+    }
+    #grid.list article {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 58px;
+    }
+    #grid.list article .phone {
+      display: none;
+    }
+    #grid.list .serial {
+      margin: 0;
+    }
+    #grid.list .row:last-child small {
+      font-size: 12px;
+    }
+    #grid.list .row {
+      min-width: 0;
+    }
+    #grid.list article .icon {
+      min-height: 34px;
+      width: 34px;
+    }
+    #grid.list .selected {
+      box-shadow: inset 3px 0 var(--mint);
+    }
+    #ramHint {
+      font-size: 11.5px;
+      display: block;
+      margin-top: 3px;
+      color: #a6b0bd;
+    }
+    section > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 15px;
+    }
+    section b {
+      font-variant-numeric: tabular-nums;
+    }
+    .phone .standby svg {
+      color: #8698ab;
+    }
+    .row small.direct {
+      color: var(--mint);
+    }
+    #status {
+      font-weight: 550;
+    }
+    #mobileControls {
+      display: none;
+    }
+    @media (max-width: 940px) {
+      #mobileControls {
+        display: flex;
+        min-height: 34px;
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 740px) {
+      #grid.list article {
+        grid-template-columns: minmax(0, 1fr) 135px;
+        gap: 5px 10px;
+        padding: 12px;
+      }
+      #grid.list article .row:last-child {
+        grid-row: 1/3;
+        grid-column: 2;
+      }
+      #grid.list .serial {
+        margin-left: 14px;
+      }
+      .switcher button {
+        padding: 0 10px;
+      }
+      #summary {
+        font-size: 11px;
+      }
+    }
+    @media (max-width: 400px) {
+      #grid.list article {
+        grid-template-columns: minmax(0, 1fr) 116px;
+      }
+      #grid.list article .row:last-child small {
+        font-size: 11px;
+      }
+      nav .switcher {
+        margin-left: 0;
+      }
+      .title button {
+        padding-inline: 7px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+
+    #ramHint.low {
+      color: #ffd18c;
+    }
+    #pace {
+      font-variant-numeric: tabular-nums;
+    }
+    #grid .phone {
+      margin: 10px 0;
+    }
+    #grid .phone.shot > small:first-child {
+      visibility: hidden;
+    }
+    @media (min-width: 941px) {
+      header {
+        height: 58px;
+      }
+      main {
+        margin: 22px auto 16px;
+        max-width: 1540px;
+      }
+      section {
+        margin: 18px 0 20px;
+      }
+      section > div {
+        padding-block: 11px;
+        min-height: 91px;
+      }
+      nav {
+        margin-bottom: 8px;
+      }
+      #summary {
+        margin-bottom: 9px;
+      }
+      #grid.few[data-size='normal'] article .phone {
+        height: clamp(280px, calc(100vh - 510px), 650px);
+      }
+      #grid.list article {
+        padding-block: 9px;
+      }
+      #grid .serial {
+        margin-top: 5px;
+      }
+      aside {
+        padding: 18px;
+      }
+      aside hr {
+        margin-block: 14px;
+      }
+      #events {
+        max-height: 120px;
+        overflow: auto;
+      }
+      #events p {
+        line-height: 1.45;
+      }
+    }
+    @media (max-width: 660px) {
+      #ramHint {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <header>
+    <svg viewBox="0 0 40 40">
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M2 32V7h7l19 25h-9L9 19v13zM12 7h9l10 13V7h7v25h-7z"
+      />
+    </svg>
+    <div class="logo">NEXUS <span>FARM</span></div>
+    <div class="push pill">
+      <i class="dot" id="led"></i><span id="status">Connexion…</span>
+    </div>
+    <button
+      class="icon"
+      data-i="help"
+      title="Configuration"
+      onclick="help()"
+    ></button
+    ><button
+      class="icon"
+      data-i="settings"
+      title="Préférences"
+      onclick="prefs()"
+    ></button>
+  </header>
+  <main>
+    <div class="row title">
+      <div>
+        <div class="kicker">ANDROID / LOCAL · 0.4</div>
+        <h1>Mes appareils</h1>
+      </div>
+      <button class="push" onclick="planner()">Programmer une vidéo</button>
+      <button onclick="groupDialog()" data-i="grid">Direct et groupe</button>
+      <button class="primary" data-i="plus" onclick="createDevice()">
+        Nouvel appareil
+      </button>
+    </div>
+    <section>
+      <div>
+        <small class="row" data-i="phone">Appareils</small><b id="count">—</b>
+      </div>
+      <div>
+        <small class="row" data-i="pulse">En ligne</small
+        ><b class="mint" id="online">—</b>
+      </div>
+      <div>
+        <small class="row" data-i="cpu">CPU du PC</small><b id="cpu">—</b
+        ><svg class="spark" id="trendCPU" viewBox="0 0 104 32"></svg>
+      </div>
+      <div>
+        <small class="row" data-i="ram">RAM du PC</small><b id="ram">—</b
+        ><span id="ramHint"></span>
+        <div id="usage"></div>
+      </div>
+    </section>
+    <div id="banner" role="status" hidden>
+      <div id="reasons"></div>
+      <button id="fix" class="repair" onclick="reconnect()">
+        Reconnecter ADB</button
+      ><button onclick="diagnostics()">Diagnostic</button>
+    </div>
+    <div class="layout">
+      <div>
+        <nav>
+          <input
+            id="search"
+            type="search"
+            placeholder="Nom ou port ADB…"
+            aria-label="Recherche"
+          /><select id="filter" aria-label="État">
+            <option value="all">Tous les états</option>
+            <option value="pins">Épinglés</option>
+            <option value="issues">À vérifier</option>
+            <option value="ready">En ligne</option>
+            <option value="stopped">À l’arrêt</option>
+            <option value="starting">Démarrage</option>
+          </select>
+          <div class="switcher push" role="group" aria-label="Affichage">
+            <button
+              id="switch-grid"
+              onclick="changeView('grid')"
+              aria-pressed="true"
+            >
+              Grille</button
+            ><button
+              id="switch-list"
+              onclick="changeView('list')"
+              aria-pressed="false"
+            >
+              Liste
+            </button>
+          </div>
+          <button
+            class="icon desktop"
+            id="density"
+            data-i="grid"
+            title="Densité de la grille"
+            onclick="density()"
+          ></button
+          ><button
+            class="icon"
+            data-i="reload"
+            title="Actualiser"
+            id="sync"
+            onclick="refresh(true)"
+          ></button>
+          <button id="pause" aria-pressed="false" onclick="togglePause()">
+            Pause aperçus
+          </button>
+        </nav>
+        <div id="summary">
+          <span id="matches"></span><span id="pace"></span
+          ><button
+            id="mobileControls"
+            onclick="document.querySelector('aside').scrollIntoView()"
+          >
+            Commandes ↓
+          </button>
+        </div>
+        <div
+          id="grid"
+          title="Flèches · parcourir les appareils · Début / Fin · premier / dernier"
+        ></div>
+      </div>
+      <aside>
+        <div class="kicker">CONTRÔLE</div>
+        <p id="progress" role="status" hidden>Commande en cours…</p>
+        <div id="panel"></div>
+        <hr />
+        <button class="wide" onclick="diagnostics()" data-i="pulse">
+          Diagnostic et ADB
+        </button>
+        <button class="wide" id="export" onclick="exportCSV()" data-i="down">
+          Exporter le relevé CSV
+        </button>
+        <p id="record">Relevé de session · aucun point</p>
+        <p id="disk"></p>
+        <hr />
+        <h3>Activité récente</h3>
+        <div id="events"><p>Aucune action dans cette session.</p></div>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>NEXUS FARM · 0.4</span
+    ><span class="push" id="updated">En attente du SDK</span>
+  </footer>
+  <dialog id="modal"></dialog>
+  <dialog id="view">
+    <div class="row">
+      <strong id="deviceTitle"></strong
+      ><button
+        class="icon"
+        data-i="close"
+        onclick="$('view').close()"
+        title="Fermer"
+      ></button>
+    </div>
+    <p id="frameState"></p>
+    <img id="live" draggable="false" alt="" />
+    <div class="row">
+      <button onclick="keyTap(4)">Retour</button
+      ><button onclick="keyTap(3)">Accueil</button
+      ><button onclick="keyTap(187)">Apps</button
+      ><button onclick="keyTap(26)">Veille</button>
+    </div>
+  </dialog>
+  <input type="file" id="file" hidden accept=".apk" />
+  <div id="notice" hidden role="status"></div>
+  <script>
+    const token = '';
+    const $ = (id) => document.getElementById(id);
+    const paths = {
+      phone: 'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 19h2',
+      pulse: 'M2 12h5l3-9 4 18 3-9h5',
+      cpu: 'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
+      ram: 'M2 5h20v12H2zM5 17v3m4-3v3m6-3v3m4-3v3M6 9v4m4-4v4m4-4v4m4-4v4',
+      grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+      plus: 'M12 4v16M4 12h16',
+      reload: 'M20 10a8 8 0 1 0-1 7M20 4v6h-6',
+      close: 'M5 5l14 14M19 5 5 19',
+      help: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3l-1 1v1m0 3h.01',
+      settings:
+        'M4 6h8m4 0h4M4 18h3m4 0h9M4 12h12m4 0h1M12 4h4v4h-4zM7 16h4v4H7zM16 10h4v4h-4z',
+      play: 'M6 3l14 9-14 9z',
+      stop: 'M5 5h14v14H5z',
+      open: 'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',
+      down: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+    };
+    const icon = (k) =>
+      '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' +
+      paths[k] +
+      '"/></svg>';
+    document
+      .querySelectorAll('[data-i]')
+      .forEach((x) => x.insertAdjacentHTML('afterbegin', icon(x.dataset.i)));
+    const esc = (v) =>
+      String(v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+    let rows = [],
+      images = [],
+      selected = '',
+      error = 'Connexion en cours…',
+      busy = false,
+      active = null,
+      last = '',
+      timer,
+      compact = false,
+      uploadTo;
+    const now = () => new Date().toLocaleTimeString('fr-FR');
+    // Écrit seulement si la valeur change : évite les recalculs de style inutiles.
+    const put = (el, v) => {
+      v = String(v);
+      if (el.textContent !== v) el.textContent = v;
+    };
+    const attr = (el, k, v) => {
+      v = String(v);
+      if (el.getAttribute(k) !== v) el.setAttribute(k, v);
+    };
+    function log(msg) {
+      let e = document.createElement('p');
+      e.textContent = now() + ' · ' + msg;
+      let box = $('events');
+      if (!box.dataset.ready) {
+        box.replaceChildren();
+        box.dataset.ready = 1;
+      }
+      box.prepend(e);
+      if (box.children.length > 5) box.lastChild.remove();
+      $('notice').textContent = msg;
+      $('notice').hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => ($('notice').hidden = true), 5000);
+    }
+    async function api(op, d = {}, file) {
+      if (!token)
+        throw Error(
+          'Extrais le ZIP puis lance start.cmd sur ton PC pour connecter Android.',
+        );
+      let res = await fetch(file ? '/apk' : '/api', {
+        signal: ['list', 'screen', 'info', 'diagnose'].includes(op)
+          ? AbortSignal.timeout(op === 'screen' ? 16000 : 35000)
+          : undefined,
+        method: 'POST',
+        headers: {
+          'X-Key': token,
+          ...(file ? { 'X-Device': d.name, 'X-Serial': d.id } : {}),
+        },
+        body: file || JSON.stringify({ ...d, op }),
+      });
+      if (res.status === 403)
+        throw Error('Session expirée. Rouvre la page depuis start.cmd.');
+      if (!res.ok) throw Error((await res.json()).error || 'Connexion refusée');
+      return op === 'screen' ? res.blob() : res.json();
+    }
+    function groupDialog(single) {
+      const list = single ? [single] : rows.filter((r) => r.id);
+      if (!list.length) {
+        log('Démarre au moins un appareil avant d’ouvrir le direct.');
+        return;
+      }
+      modal(
+        'Direct et commandes groupées',
+        '<p>Choisis jusqu’à 12 appareils connectés. Les commandes système sont envoyées en parallèle. Chaque fenêtre conserve son contrôle individuel.</p><div class="devices">' +
+          list
+            .map(
+              (r, i) =>
+                '<label class="tick"><input type="checkbox" value="' +
+                i +
+                '" ' +
+                (single || r.name === selected ? 'checked' : '') +
+                '>' +
+                esc(r.name) +
+                ' · ' +
+                esc(r.id) +
+                '</label>',
+            )
+            .join('') +
+          '</div><div class="actions">' +
+          Object.entries({
+            live: 'Ouvrir le direct',
+            close: 'Fermer le direct',
+            home: 'Accueil',
+            back: 'Retour',
+            apps: 'Apps récentes',
+            sleep: 'Veille',
+            wake: 'Réveil',
+          })
+            .map(
+              ([k, v]) =>
+                '<button type="button" class="' +
+                (k === 'live' ? 'primary' : '') +
+                '" data-command="' +
+                k +
+                '">' +
+                v +
+                '</button>',
+            )
+            .join('') +
+          '</div><p id="output" role="status"></p>',
+      );
+      const out = $('output'),
+        buttons = [...document.querySelectorAll('[data-command]')];
+      for (const b of buttons)
+        b.onclick = async () => {
+          const items = [
+            ...document.querySelectorAll('.devices input:checked'),
+          ].map((e) => list[+e.value]);
+          if (!items.length || items.length > 12) {
+            out.textContent = 'Sélectionne 1 à 12 appareils.';
+            return;
+          }
+          buttons.forEach((x) => (x.disabled = true));
+          out.textContent = 'Commande en cours…';
+          try {
+            const data = await api('group', {
+              items,
+              operation: b.dataset.command,
+              quality: config.quality,
+              width: screen.availWidth,
+              height: screen.availHeight,
+            });
+            out.textContent = data.results
+              .map((s, i) => items[i].name + ' · ' + s)
+              .join('\n');
+          } catch (e) {
+            out.textContent = e.message;
+          } finally {
+            buttons.forEach((x) => (x.disabled = false));
+          }
+        };
+    }
+    function planner() {
+      modal(
+        'Programmer une vidéo',
+        `<p>Publication via <a href="https://developers.buffer.com/guides/getting-started.html" rel="noopener" target="_blank">Buffer</a>. La clé est transmise à Buffer à la demande et ne sera pas enregistrée par NEXUS.</p>
+ <label>Clé API Buffer<input id="secret" type="password" autocomplete="off"></label>
+ <button id="connect" class="wide">Charger mes comptes</button>
+ <form hidden id="plan"><label>Compte<select required id="channel"></select></label>
+ <label>URL HTTPS directe du fichier vidéo<input required type="url" pattern="https://.+" id="source" maxlength="4096"></label>
+ <label>Légende<textarea id="caption" rows="3" maxlength="2200"></textarea></label>
+ <label>Date et heure · ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}<input type="datetime-local" required id="date"></label>
+ <label class="tick"><input type="checkbox" id="ai">Contenu généré par IA</label>
+ <div id="inst"><label class="tick"><input type="checkbox" id="feed">Partager le Reel dans le fil</label></div>
+ <div id="tt"><label class="tick"><input type="checkbox" id="brand">Promotion de ma marque</label><label class="tick"><input type="checkbox" id="paid">Partenariat rémunéré</label></div>
+ <button class="primary wide" id="send">Vérifier et programmer</button></form>
+ <p role="status" id="answer"></p>`,
+      );
+      const secret = $('secret'),
+        plan = $('plan'),
+        answer = $('answer'),
+        sel = $('channel'),
+        connect = $('connect'),
+        send = $('send');
+      $('modal').onclose = () => {
+        secret.value = '';
+        $('modal').onclose = null;
+      };
+      let channels = [];
+      secret.oninput = () => {
+        plan.hidden = true;
+        channels = [];
+        answer.textContent = '';
+      };
+      sel.onchange = () => {
+        let ig = channels[+sel.value]?.service.toLowerCase() === 'instagram';
+        $('inst').hidden = !ig;
+        $('tt').hidden = ig;
+      };
+      connect.onclick = async () => {
+        connect.disabled = secret.disabled = true;
+        plan.hidden = true;
+        answer.textContent = 'Connexion…';
+        try {
+          channels = (await api('channels', { secret: secret.value.trim() }))
+            .channels;
+          sel.replaceChildren();
+          channels.forEach((c, i) => {
+            let o = new Option(
+              c.service +
+                ' · ' +
+                (c.displayName || c.name) +
+                (c.isQueuePaused ? ' (en pause)' : ''),
+              i,
+            );
+            o.disabled = c.isQueuePaused;
+            sel.add(o);
+          });
+          plan.hidden = !channels.some((c) => !c.isQueuePaused);
+          if (!plan.hidden) sel.onchange();
+          answer.textContent = plan.hidden
+            ? 'Aucun compte Instagram ou TikTok disponible. Vérifie les connexions et les files dans Buffer.'
+            : '';
+        } catch (e) {
+          answer.textContent = e.message;
+        } finally {
+          connect.disabled = secret.disabled = false;
+        }
+      };
+      plan.onsubmit = async (e) => {
+        e.preventDefault();
+        const c = channels[+sel.value],
+          date = new Date($('date').value);
+        if (!(date.getTime() > Date.now())) {
+          answer.textContent = 'Choisis une date future.';
+          return;
+        }
+        const when = date.toLocaleString('fr-FR'),
+          who = c.service + ' · ' + (c.displayName || c.name);
+        if (
+          !confirm(
+            'Autoriser Buffer à publier cette vidéo sur ' +
+              who +
+              ' le ' +
+              when +
+              ' ?\n' +
+              $('source').value +
+              '\n' +
+              $('caption').value,
+          )
+        )
+          return;
+        const request = {
+          confirmed: true,
+          secret: secret.value.trim(),
+          service: c.service,
+          channel: c.id,
+          caption: $('caption').value,
+          url: $('source').value,
+          due: date.toISOString(),
+          ai: $('ai').checked,
+          feed: $('feed').checked,
+          paid: $('paid').checked,
+          brand: $('brand').checked,
+        };
+        send.disabled = connect.disabled = secret.disabled = true;
+        answer.textContent = 'Envoi à Buffer…';
+        try {
+          const data = await api('schedule', request);
+          const receipt =
+            'Demande acceptée par Buffer · ' +
+            who +
+            ' · ' +
+            when +
+            ' · ID ' +
+            data.receipt;
+          answer.textContent = receipt;
+          plan.hidden = true;
+          secret.value = '';
+          log(receipt);
+        } catch (err) {
+          answer.textContent =
+            err.message + ' Vérifie la file Buffer avant un nouvel envoi.';
+        } finally {
+          send.disabled = connect.disabled = secret.disabled = false;
+        }
+      };
+    }
+
+    const config = {
+      ram: 2048,
+      cores: 2,
+      interval: 6,
+      adaptive: true,
+      size: 'normal',
+      view: 'grid',
+      quality: 'auto',
+      pins: [],
+      aliases: {},
+    };
+    const states = {
+      ready: 'En ligne',
+      starting: 'Démarrage',
+      stopped: 'À l’arrêt',
+      waiting: 'En attente',
+      failed: 'Échec du lancement',
+      unauthorized: 'À autoriser',
+      offline: 'Hors ligne',
+      checking: 'Vérification',
+      reconnecting: 'Reconnexion',
+      unmapped: 'Appareil non identifié',
+    };
+    const label = (r) => states[r.state] || 'À vérifier';
+    const current = () => rows.find((r) => r.name === selected);
+    const display = (r) => config.aliases[r.name] || r.name;
+    const pinned = (r) => config.pins.includes(r.name);
+    let issues = [],
+      stats = {},
+      pause = false,
+      saving = false,
+      repairing = false;
+    const waiting = new Set(),
+      historyCPU = [],
+      historyRAM = [];
+    function applySize() {
+      const size = { small: 160, normal: 232, large: 310 }[config.size];
+      $('grid').style.setProperty('--size', size + 'px');
+      $('grid').dataset.size = config.size;
+    }
+    async function persist(patch) {
+      if (saving) return false;
+      saving = true;
+      try {
+        frames.clear();
+        Object.assign(
+          config,
+          await api('save', { settings: { ...config, ...patch } }),
+        );
+        applySize();
+        render();
+        return true;
+      } catch (e) {
+        alert('Enregistrement impossible · ' + e.message);
+        return false;
+      } finally {
+        saving = false;
+      }
+    }
+    function density() {
+      persist({
+        size: { normal: 'large', large: 'small', small: 'normal' }[config.size],
+      });
+    }
+    function quickAlias() {
+      const r = current();
+      if (!r) return;
+      modal(
+        'Personnaliser la fiche',
+        '<p>Identifiant Android · ' +
+          esc(r.name) +
+          '</p><form id="aliasForm"><label>Nom dans NEXUS FARM<input id="alias" maxlength="32" placeholder="' +
+          esc(r.name) +
+          '"></label><label class="tick"><input id="pinned" type="checkbox">Garder en tête de grille</label><button class="primary wide">Enregistrer</button></form>',
+      );
+      $('alias').value = config.aliases[r.name] || '';
+      $('pinned').checked = pinned(r);
+      $('aliasForm').onsubmit = async (e) => {
+        e.preventDefault();
+        let pins = config.pins.filter((n) => n !== r.name);
+        if ($('pinned').checked) pins.push(r.name);
+        if (
+          await persist({
+            pins,
+            aliases: { ...config.aliases, [r.name]: $('alias').value },
+          })
+        )
+          $('modal').close();
+      };
+    }
+    function graph(id, arr, n) {
+      const svg = $(id);
+      if (!svg.line) {
+        const ns = 'http://www.w3.org/2000/svg';
+        svg.line = svg.appendChild(document.createElementNS(ns, 'polyline'));
+        svg.dot = svg.appendChild(document.createElementNS(ns, 'circle'));
+        svg.dot.setAttribute('cx', '100');
+        svg.dot.setAttribute('r', '1.7');
+      }
+      if (n == null) arr.length = 0;
+      else {
+        arr.push(n);
+        if (arr.length > 36) arr.shift();
+      }
+      attr(
+        svg.line,
+        'points',
+        arr
+          .map((v, i) => 100 - (arr.length - 1 - i) * 2.8 + ',' + (29 - v * 0.27))
+          .join(' '),
+      );
+      attr(svg.dot, 'cy', n == null ? 0 : 29 - n * 0.27);
+      attr(svg.dot, 'display', n == null ? 'none' : 'inline');
+    }
+    async function reconnect(restart = false) {
+      if (repairing) return;
+      if (
+        restart &&
+        !confirm(
+          'Redémarrer le serveur ADB de Windows ? Les connexions de tous les appareils et les directs peuvent être interrompus.',
+        )
+      )
+        return;
+      repairing = true;
+      try {
+        document
+          .querySelectorAll('.repair')
+          .forEach((x) => (x.disabled = true));
+        await api('reconnect', { restart });
+        log(
+          'Reconnexion demandée. Vérifie la fenêtre Android si une autorisation apparaît.',
+        );
+        await sleep(1800);
+        await refresh();
+      } catch (e) {
+        log(e.message);
+      } finally {
+        repairing = false;
+        document
+          .querySelectorAll('.repair')
+          .forEach((x) => (x.disabled = false));
+      }
+    }
+    async function diagnostics() {
+      modal(
+        'Diagnostic local',
+        '<p>Contrôle du SDK, des ports ADB et de l’accélération…</p><pre id="report"></pre><div class="actions"><button id="copyReport">Copier</button><button onclick="help()">Guide SDK</button></div><button class="wide repair" onclick="reconnect()">Reconnecter ADB</button><button class="wide repair" onclick="reconnect(true)">Redémarrer ADB…</button><p>Un redémarrage déconnecte brièvement tous les appareils ADB sur ce PC.</p>',
+      );
+      const out = $('report'),
+        btn = $('copyReport');
+      btn.disabled = true;
+      btn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(out.textContent);
+          btn.textContent = 'Copié';
+        } catch {
+          btn.textContent = 'Sélection manuelle';
+        }
+      };
+      try {
+        const d = await api('diagnose');
+        out.previousElementSibling.textContent =
+          'Ce rapport inclut des chemins locaux. Rien n’est envoyé automatiquement.';
+        out.textContent = [
+          'NEXUS FARM ' + d.version,
+          d.sdk,
+          d.adb,
+          d.emulator,
+          'Création AVD · ' + (d.avdmanager ? 'installée' : 'outil absent'),
+          'scrcpy · ' + d.scrcpy,
+          'Images · ' + (d.images.join(', ') || 'aucune'),
+          'ADB · ' +
+            (d.ports.map((a) => a.join(' ')).join(', ') || 'aucun émulateur'),
+          ...rows.map(
+            (r) =>
+              r.name + ' · ' + label(r) + (r.code ? ' · code ' + r.code : ''),
+          ),
+        ].join('\n');
+        btn.disabled = false;
+      } catch (e) {
+        out.textContent = e.message;
+      }
+    }
+    const lowRam = () =>
+      Boolean(stats.total && Math.round((stats.total - stats.ram) * 10) < 35);
+    const eco = () => config.adaptive && lowRam();
+    const cadence = () =>
+      eco() ? Math.max(12, config.interval) : config.interval;
+    function alerts() {
+      const notes = issues.map((x) =>
+        [x.name, x.serial, label(x)].filter(Boolean).join(' · '),
+      );
+      if (issues.some((x) => x.state === 'unauthorized'))
+        notes.push(
+          'Déverrouille Android et valide la demande de débogage si elle apparaît.',
+        );
+      if (rows.some((r) => r.state === 'reconnecting'))
+        notes.push(
+          'Connexion ADB interrompue. Nouvelle vérification avant de permettre un autre démarrage.',
+        );
+      if (rows.some((r) => r.state === 'waiting'))
+        notes.push(
+          'Lancement long. Vérifie la fenêtre de l’émulateur et le diagnostic.',
+        );
+      if (stats.total && stats.total - stats.ram < 1.5)
+        notes.push(
+          'Il reste environ ' +
+            (stats.total - stats.ram).toFixed(1) +
+            ' Go de RAM. Ferme les applications inutilisées avant de démarrer un appareil.',
+        );
+      $('banner').hidden = !notes.length;
+      $('reasons').textContent = notes.join('\n');
+      $('fix').hidden = !issues.length;
+    }
+    async function grab() {
+      const r = current();
+      try {
+        const blob = await api('screen', r);
+        let a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = r.name + '-' + Date.now() + '.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      } catch (e) {
+        log(e.message);
+      }
+    }
+    // Fiches persistantes : nom Android -> { el, row, refs, valeurs affichées }.
+    const cards = new Map();
+    let order = [],
+      emptyKey = '';
+    const onScreen = new Set();
+    let ioTimer;
+    const io =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            let appeared = false;
+            for (const e of entries)
+              if (e.isIntersecting) {
+                appeared = appeared || !onScreen.has(e.target);
+                onScreen.add(e.target);
+              } else onScreen.delete(e.target);
+            if (appeared) {
+              clearTimeout(ioTimer);
+              ioTimer = setTimeout(requestRound, 220);
+            }
+          })
+        : null;
+    function release(img) {
+      if (!img) return;
+      if (img.url) {
+        URL.revokeObjectURL(img.url);
+        img.url = null;
+        img.removeAttribute('src');
+      }
+      img.hidden = true;
+    }
+    function show(img, url) {
+      if (img.url) URL.revokeObjectURL(img.url);
+      img.url = url;
+      img.src = url;
+      img.hidden = false;
+    }
+    function clearShot(c, msg) {
+      if (!c.img) return;
+      release(c.img);
+      c.phone.classList.remove('shot');
+      put(c.stamp, '');
+      if (msg) put(c.msg, msg);
+    }
+    function makeCard(r) {
+      const el = document.createElement('article');
+      el.tabIndex = 0;
+      el.title = r.name;
+      el.dataset.name = r.name;
+      el.innerHTML =
+        '<div class="row"><i class="dot"></i><strong></strong><span class="mint push" hidden>★</span></div><div class="serial"></div><div class="phone"></div><div class="row"><small></small><button class="icon push"></button></div>';
+      const c = {
+        el,
+        name: r.name,
+        dot: el.querySelector('.dot'),
+        label: el.querySelector('strong'),
+        pin: el.querySelector('span'),
+        serial: el.querySelector('.serial'),
+        phone: el.querySelector('.phone'),
+        state: el.querySelector('.row:last-child small'),
+        btn: el.querySelector('button'),
+        img: null,
+        v: {},
+      };
+      if (io) io.observe(c.phone);
+      cards.set(r.name, c);
+      return c;
+    }
+    function dropCard(c) {
+      clearShot(c);
+      if (io) io.unobserve(c.phone);
+      onScreen.delete(c.phone);
+      c.el.remove();
+      cards.delete(c.name);
+    }
+    // Met à jour uniquement les champs modifiés. Renvoie true si un aperçu est à prendre.
+    function updateCard(c, r) {
+      const v = c.v;
+      let fresh = false;
+      c.row = r;
+      const tone = 'dot ' + (r.id ? 'on' : r.state === 'stopped' ? '' : 'wait');
+      if (v.tone !== tone) c.dot.className = v.tone = tone;
+      const name = display(r),
+        state = label(r);
+      put(c.label, name);
+      attr(c.el, 'aria-label', name + ' · ' + state);
+      const pin = pinned(r);
+      if (v.pin !== pin) c.pin.hidden = !(v.pin = pin);
+      put(c.serial, r.serial || r.name);
+      put(c.state, r.direct ? '● Direct ouvert' : state);
+      c.state.classList.toggle('direct', Boolean(r.id && r.direct));
+      const kind = r.id ? 'open' : 'play';
+      if (v.kind !== kind) {
+        v.kind = kind;
+        c.btn.innerHTML = icon(kind);
+        c.btn.title = r.id ? 'Ouvrir les commandes' : 'Démarrer';
+      }
+      c.blocked = Boolean(r.boot);
+      c.el.classList.toggle('selected', r.name === selected);
+      const id = r.id || '';
+      if (v.id !== id) {
+        clearShot(c);
+        v.id = id;
+        v.direct = r.direct;
+        frames.delete(r.name + '/' + id);
+        if (id) {
+          c.phone.innerHTML =
+            '<small></small><img alt="" hidden><small class="stamp"></small>';
+          c.msg = c.phone.firstChild;
+          c.img = c.msg.nextSibling;
+          c.stamp = c.img.nextSibling;
+          c.msg.textContent = r.direct
+            ? 'Voir la fenêtre scrcpy'
+            : 'Aperçu en attente';
+          fresh = !r.direct;
+        } else {
+          c.img = c.msg = c.stamp = null;
+          c.phone.innerHTML =
+            '<div class="standby">' + icon('phone') + '<p></p></div>';
+          c.standby = c.phone.querySelector('p');
+        }
+      } else if (id && v.direct !== r.direct) {
+        v.direct = r.direct;
+        frames.delete(r.name + '/' + id);
+        if (r.direct) clearShot(c, 'Voir la fenêtre scrcpy');
+        else {
+          put(c.msg, 'Aperçu en attente');
+          fresh = true;
+        }
+      }
+      if (!id) put(c.standby, state);
+      return fresh;
+    }
+    function matches() {
+      const q = $('search').value.toLowerCase(),
+        f = $('filter').value;
+      return rows
+        .filter(
+          (r) =>
+            (display(r) + ' ' + r.name + ' ' + r.serial)
+              .toLowerCase()
+              .includes(q) &&
+            (f === 'all' ||
+              (f === 'pins'
+                ? pinned(r)
+                : f === 'issues'
+                  ? !['stopped', 'starting', 'ready'].includes(r.state)
+                  : r.state === f)),
+        )
+        .sort(
+          (a, b) =>
+            Number(pinned(b)) - Number(pinned(a)) ||
+            a.name.localeCompare(b.name, 'fr', { numeric: true }),
+        );
+    }
+    function emptyState(grid, shown) {
+      const key = shown.length
+        ? ''
+        : error
+          ? 'e' + error
+          : rows.length
+            ? 'none'
+            : 'first';
+      if (key === emptyKey) return;
+      emptyKey = key;
+      grid.querySelector(':scope > .empty')?.remove();
+      if (!key) return;
+      grid.insertAdjacentHTML(
+        'afterbegin',
+        '<div class="empty">' +
+          icon('phone') +
+          '<h2>' +
+          (error
+            ? 'Connexion Android'
+            : rows.length
+              ? 'Aucun résultat'
+              : 'Crée ton premier appareil') +
+          '</h2><p>' +
+          esc(
+            error ||
+              (rows.length
+                ? 'Modifie ta recherche ou réinitialise les filtres.'
+                : 'Les appareils Android locaux apparaîtront ici.'),
+          ) +
+          '</p>' +
+          (error
+            ? '<button onclick="diagnostics()">Ouvrir le diagnostic</button>'
+            : rows.length
+              ? '<button id="resetFilters">Tout afficher</button>'
+              : '<button onclick="createDevice()">Créer un appareil</button>') +
+          '</div>',
+      );
+      if ($('resetFilters'))
+        $('resetFilters').onclick = () => {
+          $('search').value = '';
+          $('filter').value = 'all';
+          render();
+        };
+    }
+    function render() {
+      const grid = $('grid'),
+        shown = matches(),
+        keep = new Set(shown.map((r) => r.name)),
+        focused = document.activeElement,
+        hadFocus = focused && focused !== grid && grid.contains(focused);
+      if (!keep.has(selected)) selected = shown[0]?.name || '';
+      for (const c of [...cards.values()]) if (!keep.has(c.name)) dropCard(c);
+      emptyState(grid, shown);
+      grid.classList.toggle('few', shown.length < 3);
+      const list = config.view === 'list';
+      let fresh = false,
+        ref = grid.firstElementChild;
+      if (ref && ref.classList.contains('empty')) ref = ref.nextElementSibling;
+      order = shown.map((r) => {
+        const c = cards.get(r.name) || makeCard(r);
+        if (updateCard(c, r)) fresh = true;
+        // Pas d’aperçu en mode liste : on libère la mémoire des captures.
+        if (list && c.img && c.img.url)
+          clearShot(c, c.row.direct ? '' : 'Aperçu en attente');
+        if (c.el === ref) ref = ref.nextElementSibling;
+        else grid.insertBefore(c.el, ref);
+        return c;
+      });
+      if (hadFocus && focused.isConnected && document.activeElement !== focused)
+        focused.focus({ preventScroll: true });
+      controls();
+      updateSummary();
+      syncLocks();
+      if (fresh) requestRound();
+    }
+    function select(name) {
+      if (selected !== name) {
+        cards.get(selected)?.el.classList.remove('selected');
+        selected = name;
+        cards.get(name)?.el.classList.add('selected');
+      }
+      controls();
+    }
+    $('grid').addEventListener('click', (e) => {
+      const a = e.target.closest('article'),
+        c = a && cards.get(a.dataset.name);
+      if (!c) return;
+      select(c.name);
+      const b = e.target.closest('button');
+      if (b && !b.disabled) c.row.id ? openScreen(c.row) : command('start', c.row);
+    });
+    $('grid').addEventListener('dblclick', (e) => {
+      const c =
+        e.target.tagName === 'IMG' &&
+        cards.get(e.target.closest('article')?.dataset.name);
+      if (c && c.row.id) openScreen(c.row);
+    });
+    $('grid').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.tagName === 'ARTICLE')
+        select(e.target.dataset.name);
+    });
+    // Navigation au clavier entre les fiches.
+    function columns() {
+      if (config.view === 'list' || order.length < 2) return 1;
+      const top = order[0].el.offsetTop;
+      let n = 1;
+      while (n < order.length && order[n].el.offsetTop === top) n++;
+      return n;
+    }
+    document.addEventListener('keydown', (e) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (
+        !keys.includes(e.key) ||
+        e.defaultPrevented ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        document.querySelector('dialog[open]') ||
+        !order.length
+      )
+        return;
+      const t = document.activeElement;
+      if (
+        !(
+          !t ||
+          t === document.body ||
+          t === document.documentElement ||
+          t === $('grid') ||
+          (t.tagName === 'ARTICLE' && $('grid').contains(t))
+        )
+      )
+        return;
+      e.preventDefault();
+      let i = order.findIndex((c) => c.el === t);
+      if (i < 0) i = order.findIndex((c) => c.name === selected);
+      const last = order.length - 1,
+        step = e.key === 'ArrowUp' || e.key === 'ArrowDown' ? columns() : 1;
+      let j =
+        i < 0
+          ? 0
+          : {
+              ArrowLeft: i - 1,
+              ArrowRight: i + 1,
+              ArrowUp: i - step,
+              ArrowDown: i + step,
+              Home: 0,
+              End: last,
+            }[e.key];
+      if (j < 0 || j > last) j = step > 1 ? i : Math.max(0, Math.min(last, j));
+      const c = order[j];
+      select(c.name);
+      c.el.focus();
+    });
+    async function deviceInfo() {
+      const r = current();
+      modal(
+        'Détails Android',
+        '<p>' +
+          esc(r.name) +
+          ' · ' +
+          esc(r.id) +
+          '</p><div id="specs"><p>Lecture depuis Android…</p></div>',
+      );
+      const el = $('specs');
+      try {
+        const fields = await api('info', r);
+        el.innerHTML = Object.entries(fields)
+          .map(
+            ([k, v]) =>
+              '<p class="row">' +
+              esc(k) +
+              '<strong class="push">' +
+              esc(v) +
+              '</strong></p>',
+          )
+          .join('');
+      } catch (e) {
+        el.textContent = e.message;
+      }
+    }
+    function controls() {
+      let r = current();
+      if (!r) {
+        const none =
+          '<h2>Aucune sélection</h2><p>Choisis un appareil dans la grille.</p>';
+        if (panelHTML !== none) $('panel').innerHTML = panelHTML = none;
+        syncLocks();
+        return;
+      }
+      let title =
+        '<div class="row"><h2>' +
+        esc(display(r)) +
+        '</h2><button class="push" onclick="quickAlias()">Modifier</button></div><p>' +
+        esc(
+          [label(r), r.serial, display(r) === r.name ? '' : r.name]
+            .filter(Boolean)
+            .join(' · '),
+        ) +
+        '</p>';
+      if (r.id)
+        title +=
+          '<button class="wide primary" onclick="direct(current())">' +
+          icon('play') +
+          (r.direct ? 'Fermer le direct' : 'Direct scrcpy') +
+          '</button><button class="wide" onclick="openScreen(current())">' +
+          icon('open') +
+          'Contrôler ici</button><div class="row split"><button onclick="grab()">Capture PNG</button><button onclick="uploadTo=current();$(\'file\').click()">Installer APK</button></div><button class="wide" onclick="deviceInfo()">Détails Android</button><button class="wide danger" onclick="command(\'stop\',current())">' +
+          icon('stop') +
+          'Arrêter</button>';
+      else if (r.boot)
+        title +=
+          '<p>' +
+          (r.state === 'unauthorized'
+            ? 'Autorise le débogage dans la fenêtre Android.'
+            : 'En attente de la connexion Android. Le diagnostic peut identifier un problème ADB.') +
+          '</p><button class="wide repair" onclick="reconnect()">Reconnecter ADB</button>';
+      else
+        title +=
+          (r.code
+            ? '<p>La commande a quitté avec le code ' +
+              esc(r.code) +
+              '. Consulte la console de lancement.</p>'
+            : '') +
+          '<button class="wide primary" onclick="command(\'start\',current())">' +
+          icon('play') +
+          'Démarrer</button><button class="wide" onclick="command(\'start\',current(),true)">Démarrage à froid</button><p>' +
+          config.cores +
+          ' vCPU · ' +
+          config.ram / 1024 +
+          ' Go au démarrage</p>';
+      if (panelHTML !== title) $('panel').innerHTML = panelHTML = title;
+      syncLocks();
+    }
+    let panelHTML = '';
+    async function direct(r) {
+      if (waiting.has(r.name)) return;
+      waiting.add(r.name);
+      syncLocks();
+      try {
+        const d = await api('group', {
+          items: [r],
+          operation: r.direct ? 'close' : 'live',
+          width: screen.availWidth,
+          height: screen.availHeight,
+          quality: config.quality,
+        });
+        log(r.name + ' · ' + d.results[0]);
+        await refresh();
+      } catch (e) {
+        log(e.message);
+      } finally {
+        waiting.delete(r.name);
+        syncLocks();
+      }
+    }
+    let repeat = false;
+    // Inventaire auto-planifié : 5 s, puis 10 à 15 s quand rien ne bouge.
+    let pollTimer = 0,
+      pollAt = 0,
+      calm = 0;
+    function plan(ms) {
+      clearTimeout(pollTimer);
+      pollTimer = 0;
+      if (!token || document.hidden) return;
+      pollAt = Date.now() + ms;
+      pollTimer = setTimeout(() => refresh(), ms);
+    }
+    function nudge() {
+      calm = 0;
+      if (pollTimer && pollAt - Date.now() > 5000) plan(5000);
+    }
+    async function refresh(force = false) {
+      if (busy) {
+        repeat = repeat || force;
+        return;
+      }
+      $('sync').disabled = true;
+      let changed = false;
+      try {
+        busy = true;
+        try {
+          let data = await api('list', { force });
+          if (force) frames.clear();
+          if (last && !error && !data.problem) {
+            const before = new Map(rows.map((r) => [r.name, r.state]));
+            for (const r of data.rows) {
+              const old = before.get(r.name);
+              if (old !== undefined && old !== r.state)
+                log(display(r) + ' · ' + label(r));
+            }
+          }
+          rows = data.rows;
+          issues = data.issues || [];
+          stats = data.stats || {};
+          images = data.images || [];
+          error = data.problem || '';
+          let s = stats;
+          put($('count'), error ? '—' : rows.length);
+          put($('online'), error ? '—' : rows.filter((r) => r.id).length);
+          put($('cpu'), s.cpu == null ? '—' : s.cpu + ' %');
+          put($('ram'), s.ram == null ? '—' : s.ram + ' / ' + s.total + ' Go');
+          put(
+            $('updated'),
+            (error ? 'Vérification · ' : 'Dernière lecture · ') + now(),
+          );
+          sample();
+        } catch (e) {
+          rows = [];
+          issues = [];
+          stats = {};
+          images = [];
+          error = e.message;
+          for (let id of ['cpu', 'ram', 'count', 'online']) put($(id), '—');
+          put($('updated'), 'Données indisponibles');
+        }
+        if (
+          active &&
+          !rows.some((r) => r.name === active.name && r.id === active.id)
+        ) {
+          $('view').close();
+          active = null;
+          down = null;
+          log('Contrôle fermé · appareil déconnecté');
+        }
+        const live = new Set(rows.map((r) => r.name + '/' + r.id));
+        for (const key of frames.keys()) if (!live.has(key)) frames.delete(key);
+        const low = lowRam();
+        put(
+          $('ramHint'),
+          stats.total
+            ? (stats.total - stats.ram).toFixed(1) +
+                ' Go libres' +
+                (low ? ' · Mémoire basse' : '')
+            : '',
+        );
+        $('ramHint').classList.toggle('low', low);
+        alerts();
+        graph('trendCPU', historyCPU, stats.cpu);
+        const portion = stats.total ? stats.ram / stats.total : 0;
+        const bar = 'scaleX(' + Math.max(0, Math.min(1, portion)).toFixed(3) + ')';
+        if ($('usage').style.transform !== bar) $('usage').style.transform = bar;
+        $('usage').classList.toggle('low', low);
+        put(
+          $('disk'),
+          stats.disk == null
+            ? ''
+            : 'Disque du profil · ' + stats.disk + ' Go libres',
+        );
+        put($('status'), error ? 'Hors ligne' : 'SDK connecté');
+        attr($('led'), 'class', error ? 'dot wait' : 'dot on');
+        let hash = JSON.stringify([rows, error]);
+        if (last !== hash) {
+          last = hash;
+          changed = true;
+          render();
+        } else updateSummary();
+        if (force) requestRound();
+      } finally {
+        busy = false;
+        $('sync').disabled = false;
+        if (repeat) {
+          repeat = false;
+          refresh(true);
+        } else {
+          const moving =
+            waiting.size > 0 ||
+            repairing ||
+            rows.some(
+              (r) =>
+                r.boot ||
+                ['starting', 'reconnecting', 'waiting', 'checking'].includes(
+                  r.state,
+                ),
+            );
+          calm = changed || moving ? 0 : calm + 1;
+          plan(calm >= 6 ? 15000 : calm >= 3 ? 10000 : 5000);
+        }
+      }
+    }
+    // Relevé de session : un point par lecture réussie, 2 h maximum.
+    const samples = [];
+    let shots = { n: 0, sum: 0, max: 0, err: 0 };
+    function noteShot(ms) {
+      shots.n++;
+      shots.sum += ms;
+      shots.max = Math.max(shots.max, ms);
+    }
+    const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+    function sample() {
+      const t = Date.now(),
+        s = stats,
+        ram = num(s.ram),
+        total = num(s.total);
+      samples.push({
+        t,
+        cpu: num(s.cpu),
+        ram,
+        total,
+        free:
+          ram != null && total != null
+            ? Math.round((total - ram) * 10) / 10
+            : null,
+        disk: num(s.disk),
+        count: error ? null : rows.length,
+        online: error ? null : rows.filter((r) => r.id).length,
+        directs:
+          num(s.directs) ?? (error ? null : rows.filter((r) => r.direct).length),
+        mem: num(s.mem),
+        shots: shots.n,
+        avg: shots.n ? Math.round(shots.sum / shots.n) : null,
+        max: shots.n ? Math.round(shots.max) : null,
+        err: shots.err,
+      });
+      shots = { n: 0, sum: 0, max: 0, err: 0 };
+      while (
+        samples.length > 1 &&
+        (t - samples[0].t > 2 * 3600e3 || samples.length > 1600)
+      )
+        samples.shift();
+      const span = Math.round((t - samples[0].t) / 60000);
+      put(
+        $('record'),
+        'Relevé de session · ' +
+          samples.length +
+          ' point' +
+          (samples.length > 1 ? 's' : '') +
+          ' · ' +
+          (span < 1 ? 'moins d’une minute' : span + ' min'),
+      );
+    }
+    function exportCSV() {
+      if (!samples.length) {
+        log('Aucun relevé à exporter pour le moment.');
+        return;
+      }
+      const p = (n) => String(n).padStart(2, '0');
+      const iso = (d) => {
+        const off = -d.getTimezoneOffset(),
+          a = Math.abs(off);
+        return (
+          d.getFullYear() +
+          '-' +
+          p(d.getMonth() + 1) +
+          '-' +
+          p(d.getDate()) +
+          'T' +
+          p(d.getHours()) +
+          ':' +
+          p(d.getMinutes()) +
+          ':' +
+          p(d.getSeconds()) +
+          (off < 0 ? '-' : '+') +
+          p(Math.floor(a / 60)) +
+          ':' +
+          p(a % 60)
+        );
+      };
+      const fr = (v) => (v == null ? '' : String(v).replace('.', ','));
+      const head = [
+        'Horodatage',
+        'CPU (%)',
+        'RAM utilisée (Go)',
+        'RAM totale (Go)',
+        'RAM libre (Go)',
+        'Disque libre (Go)',
+        'Appareils',
+        'En ligne',
+        'Directs ouverts',
+        'RAM serveur (Mo)',
+        'Captures',
+        'Capture moyenne (ms)',
+        'Capture max (ms)',
+        'Erreurs de capture',
+      ];
+      const lines = [head.join(';')].concat(
+        samples.map((x) =>
+          [
+            iso(new Date(x.t)),
+            ...[
+              x.cpu,
+              x.ram,
+              x.total,
+              x.free,
+              x.disk,
+              x.count,
+              x.online,
+              x.directs,
+              x.mem,
+              x.shots,
+              x.avg,
+              x.max,
+              x.err,
+            ].map(fr),
+          ].join(';'),
+        ),
+      );
+      const d = new Date(),
+        a = document.createElement('a');
+      a.href = URL.createObjectURL(
+        new Blob(['﻿' + lines.join('\r\n') + '\r\n'], {
+          type: 'text/csv;charset=utf-8',
+        }),
+      );
+      a.download =
+        'nexusfarm-releve-' +
+        d.getFullYear() +
+        p(d.getMonth() + 1) +
+        p(d.getDate()) +
+        '-' +
+        p(d.getHours()) +
+        p(d.getMinutes()) +
+        '.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      log('Relevé CSV exporté · ' + samples.length + ' points');
+    }
+    function modal(title, content) {
+      $('modal').innerHTML =
+        '<div class="row"><h2>' +
+        esc(title) +
+        '</h2><button class="icon push" title="Fermer" onclick="this.closest(\'dialog\').close()">' +
+        icon('close') +
+        '</button></div>' +
+        content;
+      $('modal').showModal();
+    }
+    function help() {
+      modal(
+        'Configurer Android',
+        '<ol><li>Installe <a target="_blank" rel="noopener" href="https://developer.android.com/studio">Android Studio</a> et Python 3.11 ou plus récent sur Windows.</li><li>Dans SDK Manager → SDK Tools, installe Android Emulator, Android SDK Platform-Tools et Android SDK Command-line Tools (latest).</li><li>Dans SDK Platforms, coche Show Package Details et installe une image système Google APIs x86_64 pour Android 14 ou 15.</li><li>Active la virtualisation CPU et la fonctionnalité Windows Hypervisor Platform si nécessaire. Redémarre après modification.</li><li>Lance start.cmd depuis le dossier extrait. Si le SDK est ailleurs, définis ANDROID_HOME avant le lancement.</li></ol><p>Tu peux aussi créer un appareil dans Device Manager. Les appareils virtuels sont conservés par Android.</p><p>Raccourcis · flèches pour passer d’un appareil à l’autre, Début et Fin pour le premier et le dernier, Entrée pour sélectionner.</p>',
+      );
+    }
+    const options = (a, v) =>
+      a
+        .map(
+          (x) =>
+            '<option ' +
+            (x == v ? 'selected' : '') +
+            '>' +
+            esc(x) +
+            '</option>',
+        )
+        .join('');
+    function prefs() {
+      modal(
+        'Préférences',
+        '<p>Ces réglages CPU et RAM s’appliquent aux prochains démarrages depuis cette console.</p><label>Processeurs virtuels<select id="cores">' +
+          options([1, 2, 4], config.cores) +
+          '</select></label><label>Mémoire par appareil (Mo)<select id="mem">' +
+          options([2048, 3072, 4096, 6144], config.ram) +
+          '</select></label><label>Pause entre les cycles de captures (s)<select id="interval">' +
+          options([1, 3, 6, 12, 30], config.interval) +
+          '</select></label><label>Qualité du direct scrcpy<select id="quality">' +
+          ['auto', 'eco', 'detail']
+            .map(
+              (q, i) =>
+                '<option value="' +
+                q +
+                '" ' +
+                (config.quality === q ? 'selected' : '') +
+                '>' +
+                [
+                  'Auto · selon la sélection',
+                  'Éco · 540 px / 20 FPS max',
+                  'Détail · 1440 px / 60 FPS max',
+                ][i] +
+                '</option>',
+            )
+            .join('') +
+          '</select></label><label class="tick"><input id="adaptive" type="checkbox" ' +
+          (config.adaptive ? 'checked' : '') +
+          '>Alléger la grille sous 3,5 Go libres</label><p>Une capture à la fois, avec au moins 12 s entre les cycles. Le direct scrcpy reste inchangé.</p><button class="wide primary" id="save">Enregistrer</button>',
+      );
+      $('save').onclick = async () => {
+        if (
+          !(await persist({
+            cores: +$('cores').value,
+            ram: +$('mem').value,
+            interval: +$('interval').value,
+            quality: $('quality').value,
+            adaptive: $('adaptive').checked,
+          }))
+        )
+          return;
+        $('modal').close();
+        controls();
+        log('Préférences enregistrées');
+      };
+    }
+    function createDevice() {
+      if (error) return help();
+      if (!images.length)
+        return modal(
+          'Image système requise',
+          '<p>Installe une image x86_64 et les outils en ligne de commande (latest) dans Android Studio, ou crée un appareil dans Device Manager.</p><button class="wide" onclick="help()">Voir le guide</button>',
+        );
+      modal(
+        'Nouvel appareil',
+        '<form id="new"><label>Nom unique<input id="name" required maxlength="36" pattern="[A-Za-z][A-Za-z0-9_\\-]{0,35}" placeholder="Ex. Pixel_01"></label><label>Image installée<select id="image">' +
+          options(images) +
+          '</select></label><p>Profil Pixel 5 · stockage séparé. Le premier démarrage peut prendre plusieurs minutes.</p><p id="issue"></p><button class="wide primary">Créer</button></form>',
+      );
+      $('new').onsubmit = async (e) => {
+        e.preventDefault();
+        let name = $('name').value;
+        e.submitter.disabled = true;
+        try {
+          await api('create', { name, image: $('image').value });
+          $('modal').close();
+          selected = name;
+          $('search').value = '';
+          $('filter').value = 'all';
+          log('Appareil créé · ' + name);
+          await refresh();
+        } catch (err) {
+          $('issue').textContent = err.message;
+          e.submitter.disabled = false;
+        }
+      };
+    }
+    async function command(op, r, cold = false) {
+      if (waiting.has(r.name)) return;
+      if (
+        op === 'start' &&
+        stats.total &&
+        stats.total - stats.ram < config.ram / 1024 + 1.5 &&
+        !confirm(
+          'RAM disponible estimée · ' +
+            (stats.total - stats.ram).toFixed(1) +
+            ' Go. Ce lancement peut ralentir le PC. Continuer ?',
+        )
+      )
+        return;
+      if (
+        op === 'start' &&
+        issues.some((x) => !x.name) &&
+        !confirm(
+          'Un émulateur non identifié est déjà présent. Vérifie qu’il ne s’agit pas du même appareil. Continuer ?',
+        )
+      )
+        return;
+
+      if (
+        op === 'stop' &&
+        !confirm(
+          'Arrêter ' +
+            r.name +
+            ' ? Les opérations en cours peuvent être interrompues.',
+        )
+      )
+        return;
+      try {
+        waiting.add(r.name);
+        syncLocks();
+        await api(op, {
+          name: r.name,
+          id: r.id,
+          ram: config.ram,
+          cores: config.cores,
+          cold,
+        });
+        log(
+          (op === 'start' ? 'Démarrage demandé · ' : 'Arrêt demandé · ') +
+            r.name,
+        );
+        await refresh();
+      } catch (e) {
+        log(e.message);
+      } finally {
+        waiting.delete(r.name);
+        syncLocks();
+      }
+    }
+    $('file').onchange = async (e) => {
+      const file = e.target.files[0],
+        r = uploadTo;
+      e.target.value = '';
+      if (!file || !r) return;
+      if (!/\.apk$/i.test(file) || file.size > 512 * 1024 ** 2)
+        return log('Choisis un fichier APK de 512 Mo maximum.');
+      if (
+        !confirm(
+          'Installer ' +
+            file.name +
+            ' sur ' +
+            r.name +
+            ' ? Vérifie sa provenance avant de continuer.',
+        )
+      )
+        return;
+      log('Installation en cours · ' + r.name);
+      try {
+        await api('apk', r, file);
+        log('APK installé · ' + r.name);
+      } catch (err) {
+        log(err.message);
+      }
+    };
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    // Un seul décodage par capture ; l’URL précédente est libérée dès qu’elle n’est plus affichée.
+    async function capture(img, r, wanted, timed) {
+      const t0 = performance.now();
+      const blob = await api('screen', r);
+      if (timed) noteShot(performance.now() - t0);
+      if (!wanted()) return false;
+      const url = URL.createObjectURL(blob);
+      try {
+        const tmp = new Image();
+        tmp.src = url;
+        await tmp.decode();
+      } catch (e) {
+        URL.revokeObjectURL(url);
+        throw e;
+      }
+      if (!wanted()) {
+        URL.revokeObjectURL(url);
+        return false;
+      }
+      show(img, url);
+      img.title = 'Capture à ' + now();
+      return true;
+    }
+    // One scheduled round at a time. Never queue deferred screenshots.
+    let wakeTimer,
+      roundActive = false,
+      again = false;
+    const frames = new Map();
+    const previewAllowed = () =>
+      !document.hidden &&
+      !pause &&
+      !active &&
+      !$('modal').open &&
+      config.view === 'grid' &&
+      !error;
+    function requestRound() {
+      clearTimeout(wakeTimer);
+      if (roundActive) {
+        again = true;
+        return;
+      }
+      if (previewAllowed()) wakeTimer = setTimeout(previews, 100);
+    }
+    const visible = (c) =>
+      Boolean(
+        c.img &&
+          c.el.isConnected &&
+          c.row.id &&
+          !c.row.direct &&
+          (!io || onScreen.has(c.phone)),
+      );
+    async function previews() {
+      if (roundActive || !previewAllowed()) return;
+      roundActive = true;
+      try {
+        const queue = order.filter(visible);
+        async function take() {
+          while (queue.length && previewAllowed()) {
+            const c = queue.shift(),
+              img = c.img,
+              r = c.row;
+            if (!visible(c) || c.img !== img) continue;
+            const key = r.name + '/' + r.id,
+              prev = frames.get(key) || {};
+            if (prev.next > Date.now()) continue;
+            const ok = () =>
+              c.img === img && previewAllowed() && visible(c);
+            try {
+              if (!(await capture(img, r, ok, true))) continue;
+              frames.set(key, {
+                next: Date.now() + cadence() * 1000 - 150,
+              });
+              c.phone.classList.add('shot');
+              put(c.stamp, img.title);
+            } catch {
+              shots.err++;
+              if (c.img !== img) continue;
+              const failures = Math.min(5, (prev.failures || 0) + 1);
+              const delay = Math.max(
+                config.interval,
+                Math.min(30, 2 ** failures),
+              );
+              frames.set(key, { failures, next: Date.now() + delay * 1000 });
+              clearShot(c, 'Capture indisponible');
+              put(c.stamp, 'Nouvel essai automatique');
+            }
+          }
+        }
+        if (eco()) await take();
+        else await Promise.all([take(), take()]);
+      } finally {
+        roundActive = false;
+        if (again) {
+          again = false;
+          requestRound();
+        } else if (previewAllowed())
+          wakeTimer = setTimeout(previews, cadence() * 1000);
+      }
+    }
+    function togglePause() {
+      pause = !pause;
+      $('pause').setAttribute('aria-pressed', String(pause));
+      $('pause').textContent = pause ? 'Reprendre' : 'Pause aperçus';
+      if (!pause) frames.clear();
+      updateSummary();
+      requestRound();
+    }
+    function updateSummary() {
+      const count = order.length,
+        list = config.view === 'list';
+      put(
+        $('matches'),
+        error
+          ? 'Inventaire indisponible'
+          : count +
+              ' / ' +
+              rows.length +
+              ' appareil' +
+              (rows.length === 1 ? '' : 's'),
+      );
+      put(
+        $('pace'),
+        list
+          ? 'Liste · sans captures'
+          : pause
+            ? 'Aperçus en pause'
+            : (eco() ? 'Grille éco · ' : 'Aperçus · ') +
+              cadence() +
+              ' s entre cycles',
+      );
+      $('pause').hidden = list;
+      $('density').hidden = list;
+      $('grid').classList.toggle('list', list);
+      for (const id of ['grid', 'list'])
+        attr($('switch-' + id), 'aria-pressed', config.view === id);
+    }
+    function changeView(view) {
+      if (view !== config.view) persist({ view });
+    }
+    function syncLocks() {
+      for (const c of cards.values()) {
+        const locked = waiting.has(c.name);
+        attr(c.el, 'aria-busy', locked);
+        const off = locked || c.blocked;
+        if (c.btn.disabled !== off) c.btn.disabled = off;
+      }
+      const lock = waiting.has(selected);
+      attr($('panel'), 'aria-busy', lock);
+      for (const b of $('panel').querySelectorAll('button')) {
+        const off = lock || (repairing && b.classList.contains('repair'));
+        if (b.disabled !== off) b.disabled = off;
+      }
+      $('progress').hidden = !lock;
+    }
+    // Contrôle ici : ~300 ms entre images pendant 3 s après une action, ~1,2 s au repos.
+    let liveFast = 0,
+      liveWake = null,
+      liveTimer = 0;
+    function liveNap(ms) {
+      return new Promise((resolve) => {
+        liveWake = resolve;
+        liveTimer = setTimeout(resolve, ms);
+      }).then(() => (liveWake = null));
+    }
+    function liveBump(soon = 250) {
+      liveFast = Date.now() + 3000;
+      if (liveWake) {
+        clearTimeout(liveTimer);
+        liveTimer = setTimeout(liveWake, soon);
+      }
+    }
+    async function openScreen(row) {
+      const r = (active = { ...row });
+      put($('deviceTitle'), display(r));
+      release($('live'));
+      $('frameState').textContent = 'Connexion…';
+      liveFast = Date.now() + 3000;
+      if (!$('view').open) $('view').showModal();
+      const wanted = () => active === r;
+      while (active === r) {
+        if (!document.hidden)
+          try {
+            if (await capture($('live'), r, wanted))
+              put(
+                $('frameState'),
+                'Capture · ' + now() + ' · Clic ou glissement',
+              );
+          } catch (e) {
+            if (active === r) {
+              release($('live'));
+              put($('frameState'), e.message);
+            }
+          }
+        if (active !== r) break;
+        await liveNap(
+          document.hidden ? 1500 : Date.now() < liveFast ? 300 : 1200,
+        );
+      }
+    }
+    let down = null;
+    $('view').onclose = () => {
+      active = null;
+      down = null;
+      release($('live'));
+      if (liveWake) liveWake();
+      requestRound();
+    };
+    function sendInput(op, data) {
+      if (!active) return;
+      liveBump();
+      api(op, { ...active, ...data }).catch(
+          (e) => ($('frameState').textContent = e.message),
+        );
+    }
+    function keyTap(code) {
+      sendInput('key', { code });
+    }
+    function coords(e) {
+      let im = $('live'),
+        b = im.getBoundingClientRect();
+      return [
+        [e.clientX - b.left, b.width, im.naturalWidth],
+        [e.clientY - b.top, b.height, im.naturalHeight],
+      ].map(([v, w, n]) =>
+        Math.max(0, Math.min(n - 1, Math.floor((v * n) / w))),
+      );
+    }
+    $('live').onpointerdown = (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.target.setPointerCapture(e.pointerId);
+      down = { xy: coords(e), t: Date.now() };
+    };
+    $('live').onpointercancel = () => (down = null);
+    $('live').onpointerup = (e) => {
+      if (down) {
+        sendInput('gesture', {
+          points: down.xy.concat(coords(e)),
+          ms: Date.now() - down.t,
+        });
+        down = null;
+      }
+    };
+    $('view').onkeydown = (e) => {
+      if (e.target.tagName === 'BUTTON' && ['Enter', ' '].includes(e.key))
+        return;
+      if (!active || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+      let code = {
+        Backspace: 67,
+        ArrowUp: 19,
+        ArrowDown: 20,
+        ArrowLeft: 21,
+        ArrowRight: 22,
+        Enter: 66,
+        ' ': 62,
+      }[e.key];
+      if (/^[a-z]$/i.test(e.key))
+        code = e.key.toLowerCase().charCodeAt(0) - 97 + 29;
+      if (/^[0-9]$/.test(e.key)) code = 7 + Number(e.key);
+      if (code) {
+        e.preventDefault();
+        keyTap(code);
+      }
+    };
+    let searchTimer;
+    $('search').oninput = () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(render, 120);
+    };
+    $('filter').onchange = render;
+    async function init() {
+      if (token)
+        try {
+          Object.assign(config, await api('settings'));
+        } catch (e) {
+          log(e.message);
+        }
+      applySize();
+      await refresh();
+      if (token) {
+        requestRound();
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) plan(0);
+          else {
+            calm = 0;
+            refresh();
+            requestRound();
+            if (active) liveBump(0);
+          }
+        });
+        $('modal').addEventListener('close', requestRound);
+        for (const type of ['pointerdown', 'keydown'])
+          document.addEventListener(type, nudge, {
+            capture: true,
+            passive: true,
+          });
+      }
+    }
+    init();
+  </script>
+</html>
