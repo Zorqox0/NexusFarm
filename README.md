@@ -1,6 +1,6 @@
 # NexusFarm
 
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6)
@@ -68,6 +68,7 @@ The project includes a Windows setup script and a startup script. Review the con
 - [x] Initial project development
 - [x] NexusFarm v0.4.0
 - [x] GitHub repository creation
+- [x] NexusFarm v0.5.0
 - [ ] Improved user interface
 - [ ] Enhanced device management
 - [ ] Performance optimization
@@ -88,7 +89,7 @@ Coming soon.
 | v0.2.0 | Legacy development version |
 | v0.3.0 | Legacy development version |
 | v0.4.0 | First GitHub publication |
-| v0.5.0 | Planned |
+| v0.5.0 | Current version |
 | v1.0.0 | Future stable release |
 
 Versions prior to v0.4.0 are no longer available.
