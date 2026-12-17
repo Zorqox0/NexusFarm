@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
-  /><title>NEXUS FARM · Console locale</title>
+  /><title>NEXUS FARM 0.6 · Console locale</title>
   <style>
     * {
       box-sizing: border-box;
@@ -983,6 +983,268 @@
         font-size: 10px;
       }
     }
+
+    .phone canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .phone canvas[hidden] {
+      display: none;
+    }
+    .tune {
+      border: 1px solid #2d3e40;
+      background: #101d20;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+    .tune p:last-child {
+      margin-bottom: 0;
+    }
+    #pidBody {
+      overflow: auto;
+    }
+    .pid {
+      font-size: 13px;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+    .pid td,
+    .pid th {
+      border-bottom: 1px solid #2c333b;
+      padding: 10px 6px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .pid td:first-child,
+    .pid th:first-child {
+      text-align: left;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    .pid th,
+    #machine {
+      color: #69f1ca;
+    }
+    #machine {
+      font-size: 12px;
+      margin: 8px 0 0;
+    }
+    .toolstrip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 0 0 16px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+    }
+    .toolstrip select,
+    .toolstrip button,
+    #lang {
+      font-size: 13px;
+      min-height: 36px;
+      width: auto;
+      max-width: 100%;
+      padding: 7px 12px;
+    }
+    #bench {
+      color: var(--mint);
+      margin-right: auto;
+    }
+    #side[aria-pressed='true'] {
+      border-color: var(--mint);
+    }
+    #archive {
+      white-space: pre-wrap;
+      max-height: 55vh;
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .charts div {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .charts b {
+      display: block;
+      font-size: 21px;
+      margin: 6px 0;
+    }
+    .charts .spark {
+      position: static;
+      width: 100%;
+      height: 34px;
+      display: block;
+    }
+    article.landing {
+      outline: 2px dashed var(--mint);
+    }
+    article.selected {
+      border-color: var(--mint) !important;
+      background: color-mix(in srgb, var(--mint) 9%, var(--bg)) !important;
+    }
+    .collapsed .layout {
+      grid-template-columns: 1fr !important;
+    }
+    .collapsed aside,
+    .collapsed #mobileControls {
+      display: none !important;
+    }
+    .still * {
+      transition: none !important;
+      animation: none !important;
+    }
+    html[data-theme='amoled'] {
+      --bg: #000;
+      --line: #232323;
+    }
+    [data-theme='amoled']
+      :is(
+        body,
+        header,
+        footer,
+        article,
+        aside,
+        dialog,
+        section,
+        section > div,
+        .phone,
+        .tune
+      ) {
+      background: #000;
+    }
+    html[data-theme='light'] {
+      color-scheme: light;
+      --bg: white;
+      --line: #ced9e4;
+      --muted: #516278;
+    }
+    [data-theme='light'] body {
+      background: #edf2f7;
+      color: #152435;
+    }
+    [data-theme='light']
+      :is(
+        article,
+        header,
+        footer,
+        dialog,
+        aside,
+        section,
+        section > div,
+        .tune,
+        button,
+        input,
+        textarea,
+        select,
+        .switcher,
+        .pill,
+        #notice
+      ) {
+      background: white;
+      color: #142737;
+      border-color: #cdd8e1;
+    }
+    [data-theme='light']
+      :is(
+        h1,
+        h2,
+        h3,
+        b,
+        strong,
+        .logo,
+        .logo span,
+        small,
+        p,
+        .serial,
+        .kicker,
+        #machine,
+        #bench,
+        .mint,
+        #record,
+        #pace,
+        #matches,
+        #updated,
+        .push,
+        .row,
+        label
+      ) {
+      color: #19394c;
+    }
+    [data-theme='light'] .phone small {
+      color: white;
+    }
+    [data-theme='light'] #banner {
+      background: #fff0c8;
+      color: #422902;
+    }
+    button.primary {
+      background: var(--mint) !important;
+      color: #0c1a21 !important;
+    }
+    @media (max-width: 700px) {
+      header {
+        flex-wrap: wrap;
+        height: auto !important;
+        gap: 5px !important;
+      }
+      .toolstrip > * {
+        flex: auto;
+      }
+      #lang {
+        padding: 4px;
+      }
+      #status {
+        display: none;
+      }
+    }
+
+    [data-theme='light'] button:not(.primary),
+    [data-theme='light'] article {
+      background: #fff !important;
+      color: #163146 !important;
+      transition: none !important;
+    }
+    [data-theme='light'] button:not(.primary):hover,
+    [data-theme='light'] button[aria-pressed='true']:not(.primary),
+    [data-theme='light'] article.selected {
+      background: #daf5ee !important;
+      color: #113e38 !important;
+    }
+    [data-theme='light'] .phone small,
+    [data-theme='light'] .phone p {
+      color: #fff !important;
+    }
+    [data-theme='light']
+      :is(#ramHint, #pace, .pid th, #events p, #machine, #disk) {
+      color: #344b5c !important;
+    }
+    [data-theme='light'] button.danger {
+      color: #a6223b !important;
+    }
+    [data-theme='light'] :is(pre, #archive) {
+      background: #edf3f7;
+      color: #163146;
+    }
+    #pasteBox {
+      width: 100%;
+      margin-bottom: 10px;
+    }
   </style>
   <header>
     <svg viewBox="0 0 40 40">
@@ -1012,7 +1274,7 @@
   <main>
     <div class="row title">
       <div>
-        <div class="kicker">ANDROID / LOCAL · 0.4</div>
+        <div class="kicker">ANDROID / LOCAL · 0.6</div>
         <h1>Mes appareils</h1>
       </div>
       <button class="push" onclick="planner()">Programmer une vidéo</button>
@@ -1111,9 +1373,12 @@
       <aside>
         <div class="kicker">CONTRÔLE</div>
         <p id="progress" role="status" hidden>Commande en cours…</p>
+        <div id="machine"></div>
         <div id="panel"></div>
         <hr />
-        <button class="wide" onclick="diagnostics()" data-i="pulse">
+        <button class="wide" onclick="processes()" data-i="cpu">
+          Processus Windows</button
+        ><button class="wide" onclick="diagnostics()" data-i="pulse">
           Diagnostic et ADB
         </button>
         <button class="wide" id="export" onclick="exportCSV()" data-i="down">
@@ -1128,7 +1393,7 @@
     </div>
   </main>
   <footer>
-    <span>NEXUS FARM · 0.4</span
+    <span>NEXUS FARM · 0.6</span
     ><span class="push" id="updated">En attente du SDK</span>
   </footer>
   <dialog id="modal"></dialog>
@@ -1203,6 +1468,8 @@
       if (el.getAttribute(k) !== v) el.setAttribute(k, v);
     };
     function log(msg) {
+      events.unshift(now() + ' · ' + msg);
+      events.length = Math.min(150, events.length);
       let e = document.createElement('p');
       e.textContent = now() + ' · ' + msg;
       let box = $('events');
@@ -1222,24 +1489,45 @@
         throw Error(
           'Extrais le ZIP puis lance start.cmd sur ton PC pour connecter Android.',
         );
-      let res = await fetch(file ? '/apk' : '/api', {
-        signal: ['list', 'screen', 'info', 'diagnose'].includes(op)
-          ? AbortSignal.timeout(op === 'screen' ? 16000 : 35000)
-          : undefined,
-        method: 'POST',
-        headers: {
-          'X-Key': token,
-          ...(file ? { 'X-Device': d.name, 'X-Serial': d.id } : {}),
+      let res = await fetch(
+        file ? (op === 'push' ? '/push' : '/apk') : '/api',
+        {
+          signal: ['list', 'screen', 'info', 'diagnose'].includes(op)
+            ? AbortSignal.timeout(op === 'screen' ? 16000 : 35000)
+            : undefined,
+          method: 'POST',
+          headers: {
+            'X-Lang': document.documentElement.lang,
+            'X-Key': token,
+            ...(op === 'push'
+              ? {
+                  'X-Filename': file.name
+                    .replace(/[^A-Za-z0-9._-]/g, '_')
+                    .replace(/^[.-]/, '_')
+                    .slice(-110),
+                }
+              : {}),
+            ...(file ? { 'X-Device': d.name, 'X-Serial': d.id } : {}),
+          },
+          body: file || JSON.stringify({ ...d, op }),
         },
-        body: file || JSON.stringify({ ...d, op }),
-      });
+      );
       if (res.status === 403)
         throw Error('Session expirée. Rouvre la page depuis start.cmd.');
-      if (!res.ok) throw Error((await res.json()).error || 'Connexion refusée');
+      if (!res.ok) {
+        const msg = (await res.json()).error || 'Connexion refusée';
+        events.unshift(now() + ' · ' + msg);
+        events.length = Math.min(events.length, 150);
+        throw Error(msg);
+      }
       return op === 'screen' ? res.blob() : res.json();
     }
     function groupDialog(single) {
-      const list = single ? [single] : rows.filter((r) => r.id);
+      const list = single
+        ? [single]
+        : rows.filter(
+            (r) => r.id && (!group || config.groups[group]?.includes(r.name)),
+          );
       if (!list.length) {
         log('Démarre au moins un appareil avant d’ouvrir le direct.');
         return;
@@ -1450,6 +1738,19 @@
       size: 'normal',
       view: 'grid',
       quality: 'auto',
+      profiles: {},
+      hostProfile: 'auto',
+      video: true,
+      background: true,
+      groups: {},
+      order: [],
+      theme: 'dark',
+      motion: true,
+      accent: '#66efcb',
+      language: 'auto',
+      tier: 'smart',
+      sidebar: true,
+      autoRepair: true,
       pins: [],
       aliases: {},
     };
@@ -1478,6 +1779,7 @@
       historyCPU = [],
       historyRAM = [];
     function applySize() {
+      applyWorkspace();
       const size = { small: 160, normal: 232, large: 310 }[config.size];
       $('grid').style.setProperty('--size', size + 'px');
       $('grid').dataset.size = config.size;
@@ -1492,7 +1794,9 @@
           await api('save', { settings: { ...config, ...patch } }),
         );
         applySize();
+        for (const c of cards.values()) c.failed = false;
         render();
+        requestRound();
         return true;
       } catch (e) {
         alert('Enregistrement impossible · ' + e.message);
@@ -1550,7 +1854,9 @@
         svg.line,
         'points',
         arr
-          .map((v, i) => 100 - (arr.length - 1 - i) * 2.8 + ',' + (29 - v * 0.27))
+          .map(
+            (v, i) => 100 - (arr.length - 1 - i) * 2.8 + ',' + (29 - v * 0.27),
+          )
           .join(' '),
       );
       attr(svg.dot, 'cy', n == null ? 0 : 29 - n * 0.27);
@@ -1627,7 +1933,7 @@
     }
     const lowRam = () =>
       Boolean(stats.total && Math.round((stats.total - stats.ram) * 10) < 35);
-    const eco = () => config.adaptive && lowRam();
+    const eco = () => config.adaptive && pressure;
     const cadence = () =>
       eco() ? Math.max(12, config.interval) : config.interval;
     function alerts() {
@@ -1684,6 +1990,7 @@
                 appeared = appeared || !onScreen.has(e.target);
                 onScreen.add(e.target);
               } else onScreen.delete(e.target);
+            balance();
             if (appeared) {
               clearTimeout(ioTimer);
               ioTimer = setTimeout(requestRound, 220);
@@ -1733,10 +2040,12 @@
         v: {},
       };
       if (io) io.observe(c.phone);
+      connectCard(c);
       cards.set(r.name, c);
       return c;
     }
     function dropCard(c) {
+      stopStream(c);
       clearShot(c);
       if (io) io.unobserve(c.phone);
       onScreen.delete(c.phone);
@@ -1768,9 +2077,13 @@
       c.blocked = Boolean(r.boot);
       c.el.classList.toggle('selected', r.name === selected);
       const id = r.id || '';
-      if (v.id !== id) {
+      if (v.id !== id || v.transport !== r.transport) {
+        stopStream(c);
+        v.transport = r.transport;
+        c.failed = false;
         clearShot(c);
         v.id = id;
+        c.retries = 0;
         v.direct = r.direct;
         frames.delete(r.name + '/' + id);
         if (id) {
@@ -1805,6 +2118,7 @@
       const q = $('search').value.toLowerCase(),
         f = $('filter').value;
       return rows
+        .filter((r) => !group || config.groups[group]?.includes(r.name))
         .filter(
           (r) =>
             (display(r) + ' ' + r.name + ' ' + r.serial)
@@ -1820,6 +2134,12 @@
         .sort(
           (a, b) =>
             Number(pinned(b)) - Number(pinned(a)) ||
+            (config.order.includes(a.name)
+              ? config.order.indexOf(a.name)
+              : 999) -
+              (config.order.includes(b.name)
+                ? config.order.indexOf(b.name)
+                : 999) ||
             a.name.localeCompare(b.name, 'fr', { numeric: true }),
         );
     }
@@ -1905,6 +2225,7 @@
         cards.get(name)?.el.classList.add('selected');
       }
       controls();
+      requestRound();
     }
     $('grid').addEventListener('click', (e) => {
       const a = e.target.closest('article'),
@@ -1912,11 +2233,12 @@
       if (!c) return;
       select(c.name);
       const b = e.target.closest('button');
-      if (b && !b.disabled) c.row.id ? openScreen(c.row) : command('start', c.row);
+      if (b && !b.disabled)
+        c.row.id ? openScreen(c.row) : command('start', c.row);
     });
     $('grid').addEventListener('dblclick', (e) => {
       const c =
-        e.target.tagName === 'IMG' &&
+        ['IMG', 'CANVAS'].includes(e.target.tagName) &&
         cards.get(e.target.closest('article')?.dataset.name);
       if (c && c.row.id) openScreen(c.row);
     });
@@ -1933,7 +2255,14 @@
       return n;
     }
     document.addEventListener('keydown', (e) => {
-      const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      const keys = [
+        'ArrowLeft',
+        'ArrowRight',
+        'ArrowUp',
+        'ArrowDown',
+        'Home',
+        'End',
+      ];
       if (
         !keys.includes(e.key) ||
         e.defaultPrevented ||
@@ -1946,15 +2275,13 @@
       )
         return;
       const t = document.activeElement;
-      if (
-        !(
-          !t ||
-          t === document.body ||
-          t === document.documentElement ||
-          t === $('grid') ||
-          (t.tagName === 'ARTICLE' && $('grid').contains(t))
-        )
-      )
+      if (!(
+        !t ||
+        t === document.body ||
+        t === document.documentElement ||
+        t === $('grid') ||
+        (t.tagName === 'ARTICLE' && $('grid').contains(t))
+      ))
         return;
       e.preventDefault();
       let i = order.findIndex((c) => c.el === t);
@@ -2023,6 +2350,10 @@
             .join(' · '),
         ) +
         '</p>';
+      title +=
+        '<div class="row split"><button onclick="resources()">Ressources</button>' +
+        (r.id ? '<button onclick="resolution()">Résolution</button>' : '') +
+        '</div>';
       if (r.id)
         title +=
           '<button class="wide primary" onclick="direct(current())">' +
@@ -2050,16 +2381,32 @@
           '<button class="wide primary" onclick="command(\'start\',current())">' +
           icon('play') +
           'Démarrer</button><button class="wide" onclick="command(\'start\',current(),true)">Démarrage à froid</button><p>' +
-          config.cores +
+          allocation(r).cores +
           ' vCPU · ' +
-          config.ram / 1024 +
+          allocation(r).ram / 1024 +
           ' Go au démarrage</p>';
+      if (r.id)
+        title +=
+          '<button class="wide" onclick="deviceTools()">' +
+          t('Fichiers · Rotation · Texte', 'Files · Rotation · Text') +
+          '</button>';
       if (panelHTML !== title) $('panel').innerHTML = panelHTML = title;
       syncLocks();
     }
     let panelHTML = '';
     async function direct(r) {
       if (waiting.has(r.name)) return;
+      if (
+        op === 'start' &&
+        stats.total &&
+        stats.total - stats.ram < allocation(r).ram / 1024 + 0.5
+      )
+        return log(
+          t(
+            'Mémoire insuffisante. Libère de la RAM avant le lancement.',
+            'Not enough free RAM. Free memory before starting.',
+          ),
+        );
       waiting.add(r.name);
       syncLocks();
       try {
@@ -2106,7 +2453,10 @@
         busy = true;
         try {
           let data = await api('list', { force });
-          if (force) frames.clear();
+          if (force) {
+            frames.clear();
+            for (const c of cards.values()) c.failed = false;
+          }
           if (last && !error && !data.problem) {
             const before = new Map(rows.map((r) => [r.name, r.state]));
             for (const r of data.rows) {
@@ -2117,7 +2467,13 @@
           }
           rows = data.rows;
           issues = data.issues || [];
+          const prevEco = eco();
           stats = data.stats || {};
+          rebudget();
+          if (prevEco !== eco()) {
+            frames.clear();
+            requestRound();
+          }
           images = data.images || [];
           error = data.problem || '';
           let s = stats;
@@ -2130,6 +2486,7 @@
             (error ? 'Vérification · ' : 'Dernière lecture · ') + now(),
           );
           sample();
+          health();
         } catch (e) {
           rows = [];
           issues = [];
@@ -2141,7 +2498,12 @@
         }
         if (
           active &&
-          !rows.some((r) => r.name === active.name && r.id === active.id)
+          !rows.some(
+            (r) =>
+              r.name === active.name &&
+              r.id === active.id &&
+              r.transport === active.transport,
+          )
         ) {
           $('view').close();
           active = null;
@@ -2163,8 +2525,10 @@
         alerts();
         graph('trendCPU', historyCPU, stats.cpu);
         const portion = stats.total ? stats.ram / stats.total : 0;
-        const bar = 'scaleX(' + Math.max(0, Math.min(1, portion)).toFixed(3) + ')';
-        if ($('usage').style.transform !== bar) $('usage').style.transform = bar;
+        const bar =
+          'scaleX(' + Math.max(0, Math.min(1, portion)).toFixed(3) + ')';
+        if ($('usage').style.transform !== bar)
+          $('usage').style.transform = bar;
         $('usage').classList.toggle('low', low);
         put(
           $('disk'),
@@ -2230,7 +2594,8 @@
         count: error ? null : rows.length,
         online: error ? null : rows.filter((r) => r.id).length,
         directs:
-          num(s.directs) ?? (error ? null : rows.filter((r) => r.direct).length),
+          num(s.directs) ??
+          (error ? null : rows.filter((r) => r.direct).length),
         mem: num(s.mem),
         shots: shots.n,
         avg: shots.n ? Math.round(shots.sum / shots.n) : null,
@@ -2349,6 +2714,7 @@
         '</button></div>' +
         content;
       $('modal').showModal();
+      balance();
     }
     function help() {
       modal(
@@ -2370,7 +2736,8 @@
     function prefs() {
       modal(
         'Préférences',
-        '<p>Ces réglages CPU et RAM s’appliquent aux prochains démarrages depuis cette console.</p><label>Processeurs virtuels<select id="cores">' +
+        performanceSettings() +
+          '<p>Valeurs par défaut du profil Standard au prochain lancement.</p><label>Processeurs virtuels<select id="cores">' +
           options([1, 2, 4], config.cores) +
           '</select></label><label>Mémoire par appareil (Mo)<select id="mem">' +
           options([2048, 3072, 4096, 6144], config.ram) +
@@ -2395,11 +2762,14 @@
             .join('') +
           '</select></label><label class="tick"><input id="adaptive" type="checkbox" ' +
           (config.adaptive ? 'checked' : '') +
-          '>Alléger la grille sous 3,5 Go libres</label><p>Une capture à la fois, avec au moins 12 s entre les cycles. Le direct scrcpy reste inchangé.</p><button class="wide primary" id="save">Enregistrer</button>',
+          '>Adapter les ressources à la charge</label><p>Sous 3,5 Go libres ou à partir de 85 % de CPU, la vidéo passe à 640 px et les prochains démarrages automatiques à 1 vCPU et 2 Go.</p><button class="wide primary" id="save">Enregistrer</button>',
       );
       $('save').onclick = async () => {
         if (
           !(await persist({
+            hostProfile: $('hostProfile').value,
+            video: $('videoMode').checked,
+            background: $('ecoMode').checked,
             cores: +$('cores').value,
             ram: +$('mem').value,
             interval: +$('interval').value,
@@ -2449,7 +2819,19 @@
       if (
         op === 'start' &&
         stats.total &&
-        stats.total - stats.ram < config.ram / 1024 + 1.5 &&
+        stats.total - stats.ram < allocation(r).ram / 1024 + 0.5
+      )
+        return log(
+          t(
+            'Mémoire insuffisante. Libère de la RAM avant le lancement.',
+            'Not enough free RAM. Free memory before starting.',
+          ),
+        );
+      if (
+        op === 'start' &&
+        stats.total &&
+        stats.total - stats.ram <
+          allocation(r).ram / 1024 + (smallPC() ? 3.5 : 1.5) &&
         !confirm(
           'RAM disponible estimée · ' +
             (stats.total - stats.ram).toFixed(1) +
@@ -2481,8 +2863,7 @@
         await api(op, {
           name: r.name,
           id: r.id,
-          ram: config.ram,
-          cores: config.cores,
+          ...allocation(r),
           cold,
         });
         log(
@@ -2555,10 +2936,11 @@
       !document.hidden &&
       !pause &&
       !active &&
-      !$('modal').open &&
+      (!$('modal').open || !!$('pidBody')) &&
       config.view === 'grid' &&
       !error;
     function requestRound() {
+      balance();
       clearTimeout(wakeTimer);
       if (roundActive) {
         again = true;
@@ -2567,12 +2949,14 @@
       if (previewAllowed()) wakeTimer = setTimeout(previews, 100);
     }
     const visible = (c) =>
+      inView(c) && !c.stream && profile(c.row).mode !== 'off';
+    const inView = (c) =>
       Boolean(
         c.img &&
-          c.el.isConnected &&
-          c.row.id &&
-          !c.row.direct &&
-          (!io || onScreen.has(c.phone)),
+        c.el.isConnected &&
+        c.row.id &&
+        !c.row.direct &&
+        (!io || onScreen.has(c.phone)),
       );
     async function previews() {
       if (roundActive || !previewAllowed()) return;
@@ -2588,18 +2972,17 @@
             const key = r.name + '/' + r.id,
               prev = frames.get(key) || {};
             if (prev.next > Date.now()) continue;
-            const ok = () =>
-              c.img === img && previewAllowed() && visible(c);
+            const ok = () => c.img === img && previewAllowed() && visible(c);
             try {
               if (!(await capture(img, r, ok, true))) continue;
               frames.set(key, {
-                next: Date.now() + cadence() * 1000 - 150,
+                next: Date.now() + previewInterval(c) * 1000 - 150,
               });
               c.phone.classList.add('shot');
               put(c.stamp, img.title);
             } catch {
               shots.err++;
-              if (c.img !== img) continue;
+              if (c.img !== img || c.stream) continue;
               const failures = Math.min(5, (prev.failures || 0) + 1);
               const delay = Math.max(
                 config.interval,
@@ -2611,7 +2994,7 @@
             }
           }
         }
-        if (eco()) await take();
+        if (eco() || smallPC() || config.background) await take();
         else await Promise.all([take(), take()]);
       } finally {
         roundActive = false;
@@ -2630,7 +3013,21 @@
       updateSummary();
       requestRound();
     }
+    function previewInterval(c) {
+      const slow =
+        (c.name !== selected && (smallPC() || config.background)) ||
+        profile(c.row).mode === 'eco';
+      return Math.max(cadence(), slow ? (eco() ? 30 : 20) : 0);
+    }
     function updateSummary() {
+      balance();
+      put(
+        $('machine'),
+        (smallPC() ? 'PC 16 Go' : 'Standard') +
+          (eco() ? ' · Charge élevée' : '') +
+          (config.background ? ' · Arrière-plan éco' : ''),
+      );
+      if (current() && !current().id) controls();
       const count = order.length,
         list = config.view === 'list';
       put(
@@ -2649,9 +3046,18 @@
           ? 'Liste · sans captures'
           : pause
             ? 'Aperçus en pause'
-            : (eco() ? 'Grille éco · ' : 'Aperçus · ') +
-              cadence() +
-              ' s entre cycles',
+            : (cards.get(selected)?.failed
+                ? 'Vidéo indisponible · PNG'
+                : config.video && webVideo
+                  ? 'Vidéo à la sélection'
+                  : config.video
+                    ? 'H.264 indisponible · PNG'
+                    : 'Captures PNG') +
+              ' · ' +
+              (smallPC() || config.background
+                ? 'Fond ≥ ' + Math.max(cadence(), eco() ? 30 : 20)
+                : 'Cycle ' + cadence()) +
+              ' s',
       );
       $('pause').hidden = list;
       $('density').hidden = list;
@@ -2701,6 +3107,7 @@
       $('frameState').textContent = 'Connexion…';
       liveFast = Date.now() + 3000;
       if (!$('view').open) $('view').showModal();
+      balance();
       const wanted = () => active === r;
       while (active === r) {
         if (!document.hidden)
@@ -2734,8 +3141,8 @@
       if (!active) return;
       liveBump();
       api(op, { ...active, ...data }).catch(
-          (e) => ($('frameState').textContent = e.message),
-        );
+        (e) => ($('frameState').textContent = e.message),
+      );
     }
     function keyTap(code) {
       sendInput('key', { code });
@@ -2793,7 +3200,534 @@
       searchTimer = setTimeout(render, 120);
     };
     $('filter').onchange = render;
+    const smallPC = () =>
+      config.hostProfile === '16' ||
+      (config.hostProfile === 'auto' && stats.total > 0 && stats.total <= 17);
+    let pressure = false;
+    function rebudget() {
+      const free = stats.total ? stats.total - stats.ram : Infinity;
+      if (free < 3.5 || stats.cpu >= 85) pressure = true;
+      else if (free >= 4.2 && (stats.cpu ?? 0) < 70) pressure = false;
+    }
+    const profile = (r) =>
+      Object.hasOwn(config.profiles, r.name) ? config.profiles[r.name] : {};
+    function allocation(r) {
+      const p = profile(r);
+      let ram = p.ram || (smallPC() ? 2048 : config.ram);
+      let cores = p.cores || (smallPC() ? 2 : config.cores);
+      if (eco()) {
+        if (!p.ram) ram = 2048;
+        if (!p.cores) cores = 1;
+      }
+      return { ram, cores };
+    }
+    function selectField(id, caption, entries, value) {
+      return (
+        '<label>' +
+        esc(caption) +
+        '<select id="' +
+        id +
+        '">' +
+        entries
+          .map(
+            ([key, title]) =>
+              '<option value="' +
+              key +
+              '" ' +
+              (String(key) === String(value) ? 'selected' : '') +
+              '>' +
+              esc(title) +
+              '</option>',
+          )
+          .join('') +
+        '</select></label>'
+      );
+    }
+    function performanceSettings() {
+      return (
+        '<div class="tune">' +
+        selectField(
+          'hostProfile',
+          'Profil du PC',
+          [
+            [
+              'auto',
+              'Auto · ' +
+                (stats.total
+                  ? stats.total + ' Go détectés'
+                  : 'mémoire inconnue'),
+            ],
+            ['16', 'PC 16 Go · un flux'],
+            ['standard', 'Standard · jusqu’à deux flux'],
+          ],
+          config.hostProfile,
+        ) +
+        '<label class="tick"><input type="checkbox" id="videoMode" ' +
+        (config.video ? 'checked' : '') +
+        '>Vidéo H.264 dans la grille</label>' +
+        '<label class="tick"><input type="checkbox" id="ecoMode" ' +
+        (config.background ? 'checked' : '') +
+        '>Économie en arrière-plan</label><p>Le profil 16 Go privilégie le téléphone sélectionné et utilise 2 Go et 2 vCPU par défaut. Les réglages individuels restent prioritaires.</p></div>'
+      );
+    }
+    function resources() {
+      const r = current(),
+        p = profile(r),
+        a = allocation(r);
+      const opts = (arr, suffix) => [
+        [0, 'Automatique'],
+        ...arr.map((v) => [v, v + suffix]),
+      ];
+      modal(
+        'Ressources · ' + display(r),
+        '<p>La qualité de la grille s’adapte dès l’enregistrement.</p>' +
+          selectField(
+            'modeAvd',
+            'Aperçu de ce téléphone',
+            [
+              ['auto', 'Automatique'],
+              ['eco', 'Éco · flux réduit ou captures lentes'],
+              ['png', 'Captures PNG uniquement'],
+              ['off', 'Désactivé'],
+            ],
+            p.mode || 'auto',
+          ) +
+          '<div class="tune"><div class="kicker">PROCHAIN DÉMARRAGE</div>' +
+          selectField(
+            'ramAvd',
+            'Mémoire',
+            opts([2048, 3072, 4096, 6144], ' Mo'),
+            p.ram || 0,
+          ) +
+          selectField(
+            'coreAvd',
+            'Processeurs',
+            opts([1, 2, 4], ' vCPU'),
+            p.cores || 0,
+          ) +
+          '<p>Réglage actuel au lancement · ' +
+          a.ram +
+          ' Mo / ' +
+          a.cores +
+          ' vCPU. Les valeurs automatiques dépendent de la charge du PC. Aucun redémarrage forcé.</p></div><button class="wide primary" id="applyAvd">Enregistrer</button>',
+      );
+      $('applyAvd').onclick = async () => {
+        let item = {
+          mode: $('modeAvd').value,
+          ram: +$('ramAvd').value,
+          cores: +$('coreAvd').value,
+        };
+        let profiles = { ...config.profiles, [r.name]: item };
+        if (!item.ram && !item.cores && item.mode === 'auto')
+          delete profiles[r.name];
+        if (await persist({ profiles })) {
+          if (item.mode === 'off')
+            clearShot(cards.get(r.name) || {}, 'Aperçu désactivé');
+          $('modal').close();
+          log('Ressources enregistrées · ' + display(r));
+        }
+      };
+    }
+    async function resolution() {
+      const r = current();
+      modal(
+        'Écran · ' + display(r),
+        '<div id="resBody"><p>Lecture de la configuration Android…</p></div>',
+      );
+      const el = $('resBody');
+      const format = ([size, dpi]) =>
+        size.join(' × ') + ' px · ' + dpi + ' dpi';
+      try {
+        const info = await api('display', r);
+        if (!el.isConnected || !$('modal').open) return;
+        el.innerHTML =
+          '<div class="tune"><div class="kicker">RÉSOLUTION ACTUELLE</div><h2>' +
+          format(info.actual) +
+          '</h2><p>Native · ' +
+          format(info.base) +
+          '</p></div>';
+        if (!info.known) {
+          el.innerHTML +=
+            '<p>Configuration personnalisée détectée. Elle est protégée contre les modifications.</p>';
+          return;
+        }
+        el.innerHTML +=
+          '<p>Android garde ce réglage après redémarrage. Certaines applications peuvent se relancer. Enregistre ton travail avant de continuer.</p>';
+        for (const key of ['1280', '960', 'reset']) {
+          const val = key === 'reset' ? info.base : info.choices[key];
+          const b = document.createElement('button');
+          b.className = 'wide';
+          b.textContent =
+            {
+              1280: 'Équilibré',
+              960: 'Éco',
+              reset: 'Rétablir la taille native',
+            }[key] +
+            ' · ' +
+            format(val);
+          b.disabled = format(val) === format(info.actual);
+          b.onclick = async () => {
+            if (
+              !confirm('Appliquer ' + format(val) + ' sur ' + display(r) + ' ?')
+            )
+              return;
+            el.innerHTML = '<p>Application et vérification du réglage…</p>';
+            try {
+              const out = await api('setDisplay', {
+                ...r,
+                preset: key,
+                confirm: true,
+              });
+              frames.clear();
+              if (el.isConnected && $('modal').open) $('modal').close();
+              log(display(r) + ' · ' + format(out.actual));
+            } catch (e) {
+              el.textContent = e.message;
+              log(e.message);
+            }
+          };
+          el.append(b);
+        }
+      } catch (e) {
+        el.textContent = e.message;
+      }
+    }
+    function processes() {
+      modal(
+        'Processus Windows',
+        '<p>CPU du PC · mémoire résidente · moteur GPU le plus sollicité. Les mesures se renouvellent toutes les 3 secondes.</p><div id="pidBody">Lecture…</div><p>Un tiret indique une première mesure ou un compteur indisponible. Les processus sont identifiés par leur PID.</p>',
+      );
+      const el = $('pidBody');
+      async function poll() {
+        if (!el.isConnected || !$('modal').open) return;
+        if (!document.hidden)
+          try {
+            const data = await api('processes');
+            const val = (v, unit) =>
+              v == null ? '—' : v.toLocaleString('fr-FR') + unit;
+            el.innerHTML =
+              '<table class="pid"><thead><tr><th>Processus</th><th>CPU</th><th>RAM</th><th>GPU</th></tr></thead><tbody>' +
+              data.rows
+                .map(
+                  (x) =>
+                    '<tr><td>' +
+                    (x.avd ? '<strong>' + esc(x.avd) + '</strong><br>' : '') +
+                    esc(x.exe) +
+                    '<br><small>PID ' +
+                    x.pid +
+                    '</small></td><td>' +
+                    val(x.cpu, ' %') +
+                    '</td><td>' +
+                    val(x.ram, ' Mo') +
+                    '</td><td>' +
+                    val(x.gpu, ' %') +
+                    '</td></tr>',
+                )
+                .join('') +
+              '</tbody></table><p>' +
+              esc(data.note || 'Dernière lecture · ' + now()) +
+              '</p>';
+          } catch (e) {
+            el.textContent = e.message;
+          }
+        if (el.isConnected && $('modal').open) setTimeout(poll, 3000);
+      }
+      poll();
+    }
+    const webVideo = !!(window.VideoDecoder && window.EncodedVideoChunk);
+    function stopStream(c) {
+      const session = c.stream;
+      if (!session) return;
+      c.stream = null;
+      perf.delete(c.name);
+      session.abort.abort();
+      clearInterval(session.meter);
+      session.canvas.remove();
+      if (c.img && !c.img.url)
+        clearShot(
+          c,
+          c.row.direct ? 'Voir la fenêtre scrcpy' : 'Aperçu en attente',
+        );
+      frames.delete(c.name + '/' + c.row.id);
+    }
+    async function poster(c, s) {
+      const img = c.img;
+      const wanted = () =>
+        c.stream === s && s.canvas.hidden && img === c.img && !img.url;
+      if (!wanted()) return;
+      try {
+        if (await capture(img, c.row, wanted, true)) {
+          c.phone.classList.add('shot');
+          put(c.stamp, 'PNG · attente du flux');
+        }
+      } catch {}
+    }
+    function balance() {
+      const allowed = previewAllowed() && config.video && webVideo;
+      let budget =
+        smallPC() || eco() || config.background || config.tier === 'ultra'
+          ? 1
+          : 2;
+      const wanted = new Map();
+      for (const c of order) {
+        const mode = profile(c.row).mode;
+        const focus = c.name === selected;
+        if (
+          !allowed ||
+          !inView(c) ||
+          ['off', 'png'].includes(mode) ||
+          c.failed ||
+          (!focus && budget === 1)
+        )
+          continue;
+        wanted.set(
+          c,
+          config.tier === 'ultra'
+            ? 'ultra'
+            : !focus
+              ? 'mini'
+              : mode === 'eco'
+                ? 'eco'
+                : eco()
+                  ? config.tier === 'eco'
+                    ? 'eco'
+                    : 'light'
+                  : config.tier === 'smart'
+                    ? 'focus'
+                    : config.tier,
+        );
+        if (!focus) budget--;
+      }
+      for (const c of order) {
+        if (c.stream && c.stream.mode !== wanted.get(c)) stopStream(c);
+        if (
+          c.img &&
+          !c.row.direct &&
+          !c.stream &&
+          profile(c.row).mode === 'off'
+        )
+          clearShot(c, 'Aperçu désactivé');
+      }
+      for (const [c, mode] of wanted)
+        if (!c.stream) {
+          const canvas = document.createElement('canvas');
+          canvas.hidden = true;
+          c.phone.insertBefore(canvas, c.stamp);
+          const s = (c.stream = { canvas, mode, abort: new AbortController() });
+          if (!c.img.url) put(c.msg, 'Connexion vidéo…');
+          playStream(c, s);
+          setTimeout(() => poster(c, s), 1600);
+        }
+    }
+    function avcCodec(bytes) {
+      for (let i = 0; i + 6 < bytes.length; i++) {
+        if (
+          bytes[i] === 0 &&
+          bytes[i + 1] === 0 &&
+          bytes[i + 2] === 1 &&
+          (bytes[i + 3] & 31) === 7
+        )
+          return (
+            'avc1.' +
+            Array.from(bytes.slice(i + 4, i + 7), (b) =>
+              b.toString(16).padStart(2, '0'),
+            ).join('')
+          );
+      }
+      throw Error('Configuration H.264 manquante');
+    }
+    async function playStream(c, s) {
+      const ctx = s.canvas.getContext('2d', { alpha: false });
+      let decoder,
+        watchdog,
+        frameCount = 0,
+        stamp = 0,
+        reason,
+        reader;
+      let transit = [];
+      const signal = s.abort.signal;
+      let shown = 0,
+        startMeter = performance.now(),
+        lastDraw = -Infinity;
+      s.meter = setInterval(() => {
+        const at = performance.now();
+        if (!s.canvas.hidden && c.stream === s) {
+          const rate = Math.round((1000 * shown) / (at - startMeter));
+          perf.set(c.name, {
+            fps: rate,
+            delay: transit.length
+              ? Math.round(transit.reduce((a, b) => a + b) / transit.length)
+              : null,
+          });
+          transit = [];
+          put(
+            c.stamp,
+            '● H.264 · ' +
+              Math.max(s.canvas.width, s.canvas.height) +
+              ' px · ' +
+              (shown ? (rate || '<1') + ' i/s' : 'aucune image reçue'),
+          );
+        }
+        shown = 0;
+        startMeter = at;
+      }, 2000);
+      const output = (f) => {
+        try {
+          if (c.stream !== s) return;
+          if (
+            s.canvas.width !== f.displayWidth ||
+            s.canvas.height !== f.displayHeight
+          ) {
+            s.canvas.width = f.displayWidth;
+            s.canvas.height = f.displayHeight;
+          }
+          const nowFrame = performance.now();
+          if (
+            frameCount &&
+            nowFrame - lastDraw <
+              1000 /
+                {
+                  ultra: 5,
+                  eco: 15,
+                  balanced: 30,
+                  pro: 60,
+                  focus: 60,
+                  light: 20,
+                  mini: 10,
+                }[s.mode] -
+                1
+          )
+            return;
+          ctx.drawImage(f, 0, 0);
+          shown++;
+          if (Date.now() >= f.timestamp / 1000)
+            transit.push(Date.now() - f.timestamp / 1000);
+          lastDraw = nowFrame;
+          if (!frameCount++) {
+            c.retries = 0;
+            release(c.img);
+            s.canvas.hidden = false;
+            c.phone.classList.add('shot');
+            put(
+              c.stamp,
+              '● H.264 · ' + Math.max(f.displayWidth, f.displayHeight) + ' px',
+            );
+            clearTimeout(watchdog);
+          }
+        } finally {
+          f.close();
+        }
+      };
+      function fail(e) {
+        reason = e;
+        s.abort.abort();
+      }
+      try {
+        while (c.stream === s && !signal.aborted) {
+          frameCount = 0;
+          watchdog = setTimeout(
+            () => fail(Error('Aucune image vidéo reçue')),
+            12000,
+          );
+          const t = performance.now();
+          const res = await fetch('/api', {
+            method: 'POST',
+            signal,
+            headers: { 'X-Key': token },
+            body: JSON.stringify({ ...c.row, mode: s.mode, op: 'video' }),
+          });
+          if (!res.ok)
+            throw Error((await res.json()).error || 'Flux indisponible');
+          reader = res.body.getReader();
+          decoder = new VideoDecoder({ output, error: fail });
+          let buffer = new Uint8Array(131072),
+            used = 0;
+          while (!signal.aborted) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (used + value.length > buffer.length) {
+              const large = new Uint8Array((used + value.length) * 2);
+              large.set(buffer.subarray(0, used));
+              buffer = large;
+            }
+            buffer.set(value, used);
+            used += value.length;
+            let pos = 0;
+            const view = new DataView(buffer.buffer);
+            while (used - pos >= 13) {
+              const len = view.getUint32(pos);
+              if (!len || len > 4194304) throw Error('Trame incorrecte');
+              if (used - pos < 13 + len) break;
+              const sent = view.getFloat64(pos + 5);
+              const key = buffer[pos + 4] === 1;
+              const data = buffer.subarray(pos + 13, pos + 13 + len);
+              pos += 13 + len;
+              if (decoder.state === 'unconfigured') {
+                if (!key) continue;
+                decoder.configure({
+                  codec: avcCodec(data),
+                  optimizeForLatency: true,
+                });
+              }
+              if (decoder.decodeQueueSize > 45)
+                throw Error('Décodage surchargé');
+              decoder.decode(
+                new EncodedVideoChunk({
+                  type: key ? 'key' : 'delta',
+                  timestamp: (stamp = Math.max(
+                    stamp + 1,
+                    Math.round(sent * 1000),
+                  )),
+                  data,
+                }),
+              );
+            }
+            if (pos) {
+              buffer.copyWithin(0, pos, used);
+              used -= pos;
+            }
+          }
+          if (signal.aborted) return;
+          if (decoder.state === 'configured') await decoder.flush();
+          if (decoder.state !== 'closed') decoder.close();
+          reader.releaseLock();
+          reader = null;
+          if (!frameCount || performance.now() - t < 5000)
+            throw Error('Flux Android interrompu');
+          await sleep(280);
+        }
+      } catch (e) {
+        reason = reason || e;
+      } finally {
+        clearTimeout(watchdog);
+        if (decoder && decoder.state !== 'closed') decoder.close();
+        if (reader) reader.cancel().catch(() => {});
+        if (c.stream === s) {
+          c.failed = true;
+          const tag = c.v.transport;
+          c.retries = (c.retries || 0) + 1;
+          if (c.retries <= 3)
+            setTimeout(() => {
+              if (c.el.isConnected && c.failed && tag === c.v.transport) {
+                c.failed = false;
+                requestRound();
+              }
+            }, 5000 * c.retries);
+          stopStream(c);
+          log(
+            display(c.row) +
+              ' · ' +
+              (reason?.message || 'Vidéo indisponible') +
+              ' · retour aux PNG',
+          );
+          updateSummary();
+          requestRound();
+        }
+      }
+    }
+
     async function init() {
+      setupWorkspace();
       if (token)
         try {
           Object.assign(config, await api('settings'));
@@ -2805,8 +3739,10 @@
       if (token) {
         requestRound();
         document.addEventListener('visibilitychange', () => {
-          if (document.hidden) plan(0);
-          else {
+          if (document.hidden) {
+            plan(0);
+            balance();
+          } else {
             calm = 0;
             refresh();
             requestRound();
@@ -2814,6 +3750,8 @@
           }
         });
         $('modal').addEventListener('close', requestRound);
+        window.addEventListener('pagehide', () => order.forEach(stopStream));
+        window.addEventListener('pageshow', requestRound);
         for (const type of ['pointerdown', 'keydown'])
           document.addEventListener(type, nudge, {
             capture: true,
@@ -2821,6 +3759,7 @@
           });
       }
     }
+    /*WORKSPACE*/
     init();
   </script>
 </html>

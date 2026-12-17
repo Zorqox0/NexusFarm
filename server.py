@@ -1,3 +1,5 @@
+import languages, sys, desktop
+import display, telemetry, streaming
 import live, publish, engine, time, shutil
 import tempfile, ctypes, os, secrets, subprocess, json, webbrowser, re, threading
 from pathlib import Path
@@ -25,6 +27,10 @@ page = (
     .read_bytes()
     .replace(b"const token = ''", ("const token = '" + key + "'").encode())
 )
+english = languages.translate(page.decode()).replace('lang="fr"', 'lang="en"').encode()
+extras = Path(__file__).with_name("workspace.js").read_bytes()
+page = page.replace(b"/*WORKSPACE*/", extras)
+english = english.replace(b"/*WORKSPACE*/", extras)
 lock = threading.Lock()
 pending = {}
 guard = engine.ConnectionGuard()
@@ -116,7 +122,9 @@ def inventory(force=False):
             + str(sdk)
         )
     names = avd_names(force)
-    rows, issues = engine.inventory(names, run(adb, "devices", limit=8), probe, pending)
+    rows, issues = engine.inventory(
+        names, run(adb, "devices", "-l", limit=8), probe, pending
+    )
     guard.reconcile(rows)
     for r in rows:
         r["direct"] = live.running(r["name"], r["id"])
@@ -171,7 +179,7 @@ def diagnose():
     found = images()
     catalog = (time.monotonic() + 60, found)
     return {
-        "version": "0.4",
+        "version": "0.6",
         "sdk": str(sdk),
         "adb": check(adb, "version"),
         "emulator": check(emu, "-accel-check"),
@@ -259,26 +267,62 @@ def metrics():
 
 
 def target(n, serial, fresh=False):
-    """adb prefix for this AVD, only if adb confirmed the pair within 3 s."""
+    """Pin shell/exec-out to a transport. The console command requires a serial."""
     if not isinstance(serial, str) or not re.fullmatch("emulator-[0-9]+", serial):
         raise ValueError("Identifiant invalide")
     cmd = [adb, "-s", serial]
-    if not fresh and engine.verified(n, serial, ttl=3.0):
-        return cmd
     try:
-        answer = run(*cmd, "emu", "avd", "name", limit=5).splitlines()[:1]
+        state, tid = engine.transports(run(adb, "devices", "-l", limit=5)).get(
+            serial, ("", "")
+        )
+        if state != "device" or run(*cmd, "emu", "avd", "name", limit=5).splitlines()[
+            :1
+        ] != [n]:
+            raise ValueError(
+                "Port ADB réattribué ou indisponible. Actualise la grille."
+            )
+        if fresh:
+            return cmd
+        if not tid:
+            raise ValueError(
+                "Identifiant de transport absent. Mets à jour Platform-Tools."
+            )
+        return [adb, "-t", tid]
     except Exception:
         engine.forget(serial)
         raise
-    if answer != [n]:
-        engine.forget(serial)
-        raise ValueError("Appareil déconnecté")
-    engine.confirm(serial, n)
-    return cmd
 
 
 def action(d):
     op = d["op"]
+    if op in ("rotate", "reboot", "paste"):
+        cmd = target(d["name"], d["id"])
+        if op == "rotate":
+            v = d["rotation"]
+            if v not in ("free", "0", "1", "2", "3"):
+                raise ValueError("Invalid rotation")
+            run(
+                *cmd,
+                "shell",
+                "wm",
+                "user-rotation",
+                *(["free"] if v == "free" else ["lock", v])
+            )
+        elif op == "reboot":
+            if d.get("confirm") is not True:
+                raise ValueError("Confirmation requise")
+            run(*cmd, "reboot")
+            invalidate(d["id"])
+        else:
+            value = d["text"]
+            if not re.fullmatch(r"[a-zA-Z0-9 .,_@+:/=-]{1,256}", value):
+                raise ValueError("ASCII only (1–256)")
+            run(*cmd, "shell", "input", "text", value.replace(" ", "%s"))
+        return {}
+    if op == "processes":
+        return telemetry.sample(sdk)
+    if op in ("display", "setDisplay"):
+        return display.manage(d, target, run)
     if op == "info":
         cmd = target(d["name"], d["id"])
         props = dict(
@@ -471,6 +515,7 @@ def fleet_action(op, d):
                     *(["-no-snapshot-load"] if d.get("cold") is True else []),
                 ]
             )
+            telemetry.track(n, proc)
             pending[n] = (proc, time.monotonic())
             invalidate()
             return {}
@@ -519,7 +564,19 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.headers.get("Host") == host and self.path == "/":
-            self.send(page, "text/html; charset=utf-8")
+            try:
+                lang = engine.load()["language"]
+            except ValueError:
+                lang = "auto"
+            self.send(
+                (
+                    english
+                    if languages.language(lang, self.headers.get("Accept-Language", ""))
+                    == "en"
+                    else page
+                ),
+                "text/html; charset=utf-8",
+            )
         else:
             self.refuse(404)
 
@@ -528,13 +585,13 @@ class Handler(BaseHTTPRequestHandler):
             self.headers.get("Host") != host
             or self.headers.get("Origin") != "http://" + host
             or self.headers.get("X-Key") != key
-            or self.path not in ("/api", "/apk")
+            or self.path not in ("/api", "/apk", "/push")
         ):
             return self.refuse(403)
         drained = False
         try:
             size = int(self.headers["Content-Length"])
-            if self.path == "/apk":
+            if self.path in ("/apk", "/push"):
                 if not 0 < size <= 512 * 1024**2:
                     raise ValueError("Limite de 512 Mo par APK")
                 with tempfile.TemporaryDirectory() as tmp:
@@ -547,6 +604,21 @@ class Handler(BaseHTTPRequestHandler):
                             out.write(chunk)
                             size -= len(chunk)
                     drained = True
+                    if self.path == "/push":
+                        name = self.headers["X-Filename"]
+                        if not re.fullmatch(
+                            r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,110}", name
+                        ):
+                            raise ValueError("Invalid filename")
+                        cmd = target(self.headers["X-Device"], self.headers["X-Serial"])
+                        dest = (
+                            "/sdcard/Download/nexus_"
+                            + secrets.token_hex(3)
+                            + "_"
+                            + name
+                        )
+                        run(*cmd, "push", path, dest, limit=180)
+                        return self.send(json.dumps(dict(path=dest)).encode())
                     result = action(
                         dict(
                             op="apk",
@@ -556,14 +628,26 @@ class Handler(BaseHTTPRequestHandler):
                         )
                     )
             else:
-                if not 0 < size <= 32768:
+                if not 0 < size <= 262144:
                     raise ValueError("Requête invalide")
                 raw = self.rfile.read(size)
                 drained = len(raw) == size
                 body = json.loads(raw)
                 if body["op"] == "apk":
                     raise ValueError("Transfert attendu")
+                if body["op"] == "video":
+                    return streaming.serve(self, body, target, run, hidden)
                 result = action(body)
+                if isinstance(result,dict) and self.headers.get("X-Lang") == "en":
+                    if body["op"] == "info":
+                        result = {languages.translate(k): v for k, v in result.items()}
+                    if body["op"] == "group":
+                        result["results"] = list(
+                            map(languages.translate, result["results"])
+                        )
+                    for k in ("problem", "note"):
+                        if k in result:
+                            result[k] = languages.translate(result[k])
             if isinstance(result, bytes):
                 self.send(result, "image/png")
             else:
@@ -571,19 +655,34 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             # An unread body would corrupt the next keep-alive request: close.
             self.send(
-                json.dumps({"error": str(e)}).encode(), status=400, close=not drained
+                json.dumps(
+                    {
+                        "error": (
+                            languages.translate(str(e))
+                            if self.headers.get("X-Lang") == "en"
+                            else str(e)
+                        )
+                    }
+                ).encode(),
+                status=400,
+                close=not drained,
             )
 
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     host = "127.0.0.1:" + str(server.server_port)
-    print("NEXUS FARM 0.4   http://" + host + "   Ctrl+C pour quitter")
-    webbrowser.open("http://" + host)
+    print("NEXUS FARM 0.6   http://" + host + "   Ctrl+C pour quitter")
     try:
-        server.serve_forever()
+        if "--desktop" in sys.argv:
+            desktop.run(server, "http://" + host)
+        else:
+            webbrowser.open("http://" + host)
+            server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
+        streaming.cleanup()
+        telemetry.cleanup()
         live.cleanup()
         server.server_close()

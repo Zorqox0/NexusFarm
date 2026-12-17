@@ -9,10 +9,20 @@ settings = home / "preferences-v3.json"
 prefs_lock = threading.RLock()
 valid_name = re.compile(r"[A-Za-z0-9_.-]{1,128}")
 choices = {
+    "language": ("auto", "fr", "en"),
+    "theme": ("dark", "light", "amoled"),
+    "accent": ("#66efcb", "#78b7ff", "#c4a4ff", "#ffbd77"),
+    "motion": (True, False),
+    "sidebar": (True, False),
+    "autoRepair": (True, False),
+    "tier": ("smart", "ultra", "eco", "balanced", "pro"),
     "ram": (2048, 3072, 4096, 6144),
     "cores": (2, 1, 4),
     "interval": (6, 1, 3, 12, 30),
     "adaptive": (True, False),
+    "hostProfile": ("auto", "16", "standard"),
+    "video": (True, False),
+    "background": (True, False),
     "view": ("grid", "list"),
     "quality": ("auto", "eco", "detail"),
     "size": ("normal", "small", "large"),
@@ -44,6 +54,42 @@ def clean(data):
         for k, v in data.get("aliases", {}).items()
         if valid_name.fullmatch(k) and isinstance(v, str) and v.strip()
     }
+    profiles = data.get("profiles", {})
+    if not isinstance(profiles, dict) or len(profiles) > 128:
+        raise ValueError("Profils incorrects")
+    out["profiles"] = {}
+    for name, item in profiles.items():
+        if not valid_name.fullmatch(name) or not isinstance(item, dict):
+            raise ValueError("Profil incorrect")
+        ram, cores, mode = item.get("ram"), item.get("cores"), item.get("mode")
+        if (
+            type(ram) != int
+            or type(cores) != int
+            or ram not in (0, *choices["ram"])
+            or cores not in (0, *choices["cores"])
+            or mode not in ("auto", "eco", "png", "off")
+        ):
+            raise ValueError("Ressources incorrectes")
+        out["profiles"][name] = dict(ram=ram, cores=cores, mode=mode)
+    groups = data.get("groups", {})
+    if not isinstance(groups, dict) or len(groups) > 60:
+        raise ValueError("Invalid groups")
+
+    def names(xs):
+        if (
+            not isinstance(xs, list)
+            or len(xs) > 256
+            or not all(isinstance(n, str) and valid_name.fullmatch(n) for n in xs)
+        ):
+            raise ValueError("Invalid devices")
+        return list(dict.fromkeys(xs))
+
+    out["groups"] = {
+        k: names(v)
+        for k, v in groups.items()
+        if isinstance(k, str) and 0 < len(k.strip()) <= 36
+    }
+    out["order"] = names(data.get("order", []))
     return out
 
 
@@ -83,73 +129,53 @@ def parse_adb(raw):
 
 pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="nexus-probe")
 cache_lock = threading.Lock()
-# serial -> (adb status, avd name, boot completed, probed at). Only real probes fill it.
+# Boot state is reusable only for the same transport AND a fresh AVD name.
 known = {}
-# serial -> (avd name, verified at): identities confirmed by a real adb answer.
-seen = {}
-IDENTITY_AGE = 12.0
 
 
-def confirm(serial, name, now=None):
-    with cache_lock:
-        seen[serial] = (name, time.monotonic() if now is None else now)
-
-
-def verified(name, serial, ttl=3.0):
-    """True only if adb itself named this serial very recently."""
-    with cache_lock:
-        hit = seen.get(serial)
-    return (
-        hit is not None
-        and hit[0] == name
-        and 0 <= time.monotonic() - hit[1] <= ttl
-    )
+def transports(raw):
+    result = {}
+    for line in raw.splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and re.fullmatch("emulator-[0-9]+", parts[0]):
+            tid = next(
+                (x[13:] for x in parts[2:] if re.fullmatch(r"transport_id:[0-9]+", x)),
+                "",
+            )
+            result[parts[0]] = (parts[1], tid)
+    return result
 
 
 def forget(serial=None):
     with cache_lock:
         if serial is None:
             known.clear()
-            seen.clear()
         else:
             known.pop(serial, None)
-            seen.pop(serial, None)
 
 
 def inventory(names, raw, probe, pending):
-    """Keep unknown transports separate. Never guess which AVD owns a port."""
     active = {}
     warnings = []
+    ports = transports(raw)
     pairs = parse_adb(raw)
-    present = dict(pairs)
     with cache_lock:
-        # A transport that vanished or changed state loses everything we knew.
-        for serial in [s for s, v in known.items() if present.get(s) != v[0]]:
-            known.pop(serial, None)
-            seen.pop(serial, None)
-        for serial in [s for s in seen if present.get(s) != "device"]:
-            seen.pop(serial, None)
+        for serial, hit in list(known.items()):
+            if ports.get(serial) != ("device", hit[0]) or not hit[0]:
+                known.pop(serial, None)
 
     def inspect(pair):
         serial, status = pair
-        now = time.monotonic()
+        tid = ports[serial][1]
+        try:
+            name = probe(serial, "emu", "avd", "name").splitlines()[0].strip()
+        except (OSError, ValueError, IndexError):
+            name = ""
         with cache_lock:
-            hit = known.get(serial)
-        if hit and hit[0] == status and now - hit[3] < IDENTITY_AGE:
-            name, booted = hit[1], hit[2]
-        else:
-            try:
-                name = probe(serial, "emu", "avd", "name").splitlines()[0].strip()
-            except (OSError, ValueError, IndexError):
-                name = ""
-            booted = bool(hit and hit[1] == name and hit[0] == status and hit[2])
-            if name:
-                with cache_lock:
-                    known[serial] = (status, name, booted, now)
-                    if status == "device":
-                        seen[serial] = (name, now)
-            else:
-                forget(serial)
+            hit = known.pop(serial, None)
+        booted = bool(
+            tid and hit and hit[:2] == (tid, name) and time.monotonic() - hit[2] < 12
+        )
         if status == "device" and name in names:
             if booted:
                 status = "ready"
@@ -165,11 +191,9 @@ def inventory(names, raw, probe, pending):
                     )
                 except (OSError, ValueError):
                     status = "checking"
-                if status == "ready":
-                    with cache_lock:
-                        hit = known.get(serial)
-                        if hit and hit[1] == name:
-                            known[serial] = hit[:2] + (True,) + hit[3:]
+            if status == "ready" and tid:
+                with cache_lock:
+                    known[serial] = (tid, name, hit[2] if booted else time.monotonic())
         return name, serial, status
 
     if pairs:
@@ -207,6 +231,7 @@ def inventory(names, raw, probe, pending):
             dict(
                 name=n,
                 serial=serial,
+                transport=ports.get(serial, ("", ""))[1],
                 id=serial if status == "ready" else "",
                 state=status,
                 code=code,

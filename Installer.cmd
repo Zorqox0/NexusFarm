@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo NEXUS FARM 0.4 - Installation Windows x64
+echo NEXUS FARM 0.6 - Installation Windows x64
 echo Python, Java, scrcpy et SDK Android. Plusieurs Go de telechargements.
 echo Les licences et autorisations Windows restent a valider par vous.
 choice /C ON /M "Installer les composants manquants et lancer NEXUS"
